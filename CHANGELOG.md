@@ -2,6 +2,10 @@
 
 Alle Änderungen am Matomo-AddOn für REDAXO. Die Versionen sind absteigend sortiert.
 
+## Unveröffentlicht
+- **KI-Assistenten an Matomo melden**: Neue Option unter Konfiguration. Abrufe von ChatGPT-User, Claude-User, Perplexity-User & Co. führen kein JavaScript aus und fehlten bisher im Tracking. REDAXO meldet sie jetzt serverseitig an Matomos Bericht „KI-Assistenten“ (Core-Plugin BotTracking) mit URL, HTTP-Status, Antwortgröße und Antwortzeit. Neue Methoden `Tracker::isAiAssistant()` und `Tracker::trackAiAssistantRequest()`
+- **Fix server-seitiges Tracking**: Auf Servern mit `arg_separator.output = &amp;` kam bei Matomo nur der erste Parameter an (`idsite`), alle server-seitigen Seitenaufrufe und Events gingen verloren. Der Trenner ist jetzt fest `&`
+
 ## 2.16.2 – 2026-10-26
 - **JavaScript-Proxy übergibt die echte Besucher-IP**: Bisher kam nur `X-Forwarded-For` bei Matomo an, das Matomo ohne eigene Proxy-Konfiguration ignoriert – alle über den Proxy getrackten Besuche hatten die IP des REDAXO-Servers (falsche Standorte, zusammengelegte Besucher). Der Proxy sendet die IP jetzt wie der offizielle Matomo Tracker Proxy als `cip` mit dem Token aus der Einrichtung, auch in Sammelanfragen
 - **Lange Tracking-Anfragen** (über 2000 Zeichen, vom Tracker per POST gesendet) gingen über den Proxy verloren, weil der `Content-Type` fehlte

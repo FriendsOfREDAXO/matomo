@@ -293,6 +293,26 @@ Unter **Matomo → Konfiguration**:
 - YCom-Benutzer als User-ID (wenn YCom installiert)
 - Bots werden automatisch herausgefiltert
 
+### KI-Assistenten (ChatGPT, Claude, Perplexity …)
+
+KI-Assistenten rufen Seiten live während eines Chats ab, etwa wenn jemand ChatGPT nach einem Thema fragt und der Assistent dafür die Website liest. Sie führen kein JavaScript aus, das normale Tracking sieht sie also nie, und das server-seitige Tracking filtert sie als Bots heraus. Matomo wertet solche Abrufe im Bericht **KI-Assistenten** aus (Core-Plugin BotTracking), braucht dafür aber eine serverseitige Meldung.
+
+Aktivierung unter **Matomo → Konfiguration → „Abrufe von KI-Assistenten an Matomo melden“**. Die Option nutzt die **Matomo Site-ID** des server-seitigen Trackings, das Seiten-Tracking selbst muss dafür nicht eingeschaltet sein.
+
+- Erkannt werden `ChatGPT-User`, `Claude-User`, `Perplexity-User`, `MistralAI-User`, `Gemini-Deep-Research` und `Google-NotebookLM` (dieselbe Liste wie in Matomo). Trainings-Crawler wie GPTBot oder ClaudeBot zählen nicht dazu.
+- Gemeldet werden URL, HTTP-Status, Antwortgröße und Antwortzeit (`recMode=1`, Matomo legt keinen Besuch an).
+- Nur bei passendem User-Agent wird überhaupt etwas registriert, die Meldung läuft nach dem Ausliefern der Seite. Normale Besucher sind nicht betroffen.
+- Erfasst werden nur Seiten, die REDAXO ausliefert, keine Dateien aus `/media/` direkt über den Webserver.
+
+Manuell, z. B. für eigene Endpunkte:
+
+```php
+$tracker = \FriendsOfRedaxo\Matomo\Tracker::factory($siteId);
+if ($tracker?->isAiAssistant()) {
+    $tracker->trackAiAssistantRequest(null, 200);
+}
+```
+
 ### Browser-Event-Tracking (`matomo-events.js`)
 
 Ergänzend zum serverseitigen Page-Tracking kann ein leichtgewichtiges JS-Script aktiviert werden, das rein browserseitige Ereignisse erkennt und über den REDAXO-Server an Matomo meldet:
