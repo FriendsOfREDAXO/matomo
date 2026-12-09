@@ -425,7 +425,11 @@ final class ContentLabels
         return addcslashes($value, '\\%_');
     }
 
-    /** Suchbegriffe und Profile in einer Form, die die Einstellungsseite für Vorschläge nutzt. */
+    /**
+     * Label-Vorschläge je Profil (Name des Profil-Artikels), für „Vorschläge übernehmen“.
+     *
+     * @return array<string, string> namespace => Vorschlag
+     */
     public static function suggestions(): array
     {
         $out = [];
