@@ -123,6 +123,8 @@ Under **Matomo → Domains**:
 
 ## 📈 Evaluation: KPIs, content browser, PDF report
 
+![Settings page „Auswertung“ (Evaluation)](docs/evaluation-settings.png)
+
 Under **Matomo → Evaluation** (admins only) you decide what the overview shows:
 
 - **KPIs**: choose from 20 Matomo metrics (visits, pageviews, downloads, site searches, bounce rate, returning visits, referrer shares …) as default and per website. Extra Matomo requests are only made when a selected KPI needs them.

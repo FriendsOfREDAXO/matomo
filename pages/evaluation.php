@@ -104,8 +104,8 @@ foreach ($sites as $site) {
 }
 $matrix .= '</tr></thead><tbody>';
 foreach (array_keys(Kpis::CATALOG) as $key) {
-    $matrix .= '<tr><td>' . rex_escape($addon->i18n('matomo_kpi_' . $key)) . ' <small class="text-muted">' . rex_escape($addon->i18n('matomo_kpi_' . $key . '_help')) . '</small></td>';
-    $matrix .= '<td class="text-center"><input type="checkbox" name="kpis[default][]" value="' . $key . '"' . (in_array($key, $kpiConfig['default'], true) ? ' checked' : '') . ' aria-label="' . rex_escape($addon->i18n('matomo_ev_default')) . '"></td>';
+    $matrix .= '<tr><td>' . $addon->i18n('matomo_kpi_' . $key) . ' <small class="text-muted">' . $addon->i18n('matomo_kpi_' . $key . '_help') . '</small></td>';
+    $matrix .= '<td class="text-center"><input type="checkbox" name="kpis[default][]" value="' . $key . '"' . (in_array($key, $kpiConfig['default'], true) ? ' checked' : '') . ' aria-label="' . $addon->i18n('matomo_ev_default') . '"></td>';
     foreach ($sites as $site) {
         $id = (int) $site['idsite'];
         $matrix .= '<td class="text-center"><input type="checkbox" name="kpis[site][' . $id . '][]" value="' . $key . '"' . (in_array($key, $kpiConfig['sites'][$id] ?? [], true) ? ' checked' : '') . ' aria-label="' . rex_escape($hostOf($site)) . '"></td>';
@@ -117,12 +117,12 @@ $matrix .= '</tbody></table></div><p class="help-block">' . $addon->i18n('matomo
 // ---------------------------------------------------------------- Abschnitte
 $cardsHtml = '';
 foreach (MatomoReport::CARDS as $card) {
-    $cardsHtml .= '<div class="checkbox"><label><input type="checkbox" name="card_' . $card . '" value="1"' . ($cards[$card] ? ' checked' : '') . '> <strong>' . rex_escape($addon->i18n('matomo_card_' . $card)) . '</strong> <span class="text-muted">– ' . rex_escape($addon->i18n('matomo_card_' . $card . '_help')) . '</span></label></div>';
+    $cardsHtml .= '<div class="checkbox"><label><input type="checkbox" name="card_' . $card . '" value="1"' . ($cards[$card] ? ' checked' : '') . '> <strong>' . $addon->i18n('matomo_card_' . $card) . '</strong> <span class="text-muted">– ' . $addon->i18n('matomo_card_' . $card . '_help') . '</span></label></div>';
 }
 
 // ---------------------------------------------------------------- Labels
 $labelsHtml = '<div class="form-group"><label for="matomo-article-label">' . $addon->i18n('matomo_ev_article_label') . '</label>'
-    . '<input type="text" class="form-control" id="matomo-article-label" name="article_label" value="' . rex_escape($labelConfig['article_label']) . '" placeholder="' . rex_escape($addon->i18n('matomo_ev_article_label_placeholder')) . '" style="max-width:320px">'
+    . '<input type="text" class="form-control" id="matomo-article-label" name="article_label" value="' . rex_escape($labelConfig['article_label']) . '" placeholder="' . $addon->i18n('matomo_ev_article_label_placeholder') . '" style="max-width:320px">'
     . '<p class="help-block">' . $addon->i18n('matomo_ev_article_label_help') . '</p></div>';
 
 if ([] !== $profiles) {
@@ -188,7 +188,7 @@ $labelsHtml .= '</tbody></table>';
 // ---------------------------------------------------------------- PDF-Bericht
 $pdfHtml = MatomoReport::available()
     ? '<p>' . $addon->i18n('matomo_ev_pdf_intro') . '</p>'
-        . '<div class="form-group"><label for="matomo-report-title">' . $addon->i18n('matomo_ev_report_title') . '</label><input type="text" class="form-control" id="matomo-report-title" name="report_title" value="' . rex_escape((string) rex_config::get('matomo', 'report_title', '')) . '" placeholder="' . rex_escape($addon->i18n('matomo_report_default_title')) . '" style="max-width:480px"></div>'
+        . '<div class="form-group"><label for="matomo-report-title">' . $addon->i18n('matomo_ev_report_title') . '</label><input type="text" class="form-control" id="matomo-report-title" name="report_title" value="' . rex_escape((string) rex_config::get('matomo', 'report_title', '')) . '" placeholder="' . $addon->i18n('matomo_report_default_title') . '" style="max-width:480px"></div>'
         . '<div class="form-group"><label for="matomo-report-footer">' . $addon->i18n('matomo_ev_report_footer') . '</label><input type="text" class="form-control" id="matomo-report-footer" name="report_footer" value="' . rex_escape((string) rex_config::get('matomo', 'report_footer', '')) . '" style="max-width:480px"><p class="help-block">' . $addon->i18n('matomo_ev_report_footer_help') . '</p></div>'
     : '<p class="text-muted">' . $addon->i18n('matomo_ev_pdf_unavailable') . '</p>';
 

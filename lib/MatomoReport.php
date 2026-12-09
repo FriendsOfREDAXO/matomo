@@ -56,7 +56,7 @@ final class MatomoReport
     public static function html(array $sites, string $range): string
     {
         $addon = rex_addon::get('matomo');
-        $t = static fn (string $key, string ...$p): string => rex_escape($addon->i18n($key, ...$p));
+        $t = static fn (string $key, string ...$p): string => $addon->i18n($key, ...$p); // i18n() escapt bereits
         $load = static fn (string $part): array => MatomoStatsApi::load($part, $range, $sites)['data'];
 
         $summary = $load('summary');
@@ -118,7 +118,7 @@ final class MatomoReport
             $h .= '<h2>' . $t('matomo_report_content') . '</h2>';
             $h .= self::table([$t('matomo_report_label'), $t('matomo_ov_hits'), $t('matomo_report_share')], array_map(static function (array $l) use ($content, $addon): array {
                 $total = array_sum(array_column($content['labels'], 'hits')) ?: 1;
-                return [rex_escape('' !== $l['label'] ? $l['label'] : $addon->i18n('matomo_content_unlabeled')), number_format($l['hits'], 0, ',', '.'), number_format($l['hits'] / $total * 100, 1, ',', '.') . ' %'];
+                return ['' !== $l['label'] ? rex_escape($l['label']) : $addon->i18n('matomo_content_unlabeled'), number_format($l['hits'], 0, ',', '.'), number_format($l['hits'] / $total * 100, 1, ',', '.') . ' %'];
             }, $content['labels']), [false, true, true]);
             foreach ($content['labels'] as $label) {
                 $rows = array_values(array_filter($content['rows'], static fn (array $r): bool => $r['label'] === $label['label']));
