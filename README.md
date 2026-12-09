@@ -115,11 +115,26 @@ Under **Matomo → Domains**:
 ### 4. **View Statistics**
 - **Matomo → Overview**: KPIs (visits, unique visitors, page views, bounce rate, avg. visit duration, actions per visit, conversions, conversion rate) each compared to the previous period, a trend chart (hourly, daily or monthly, also as a table), top pages, referrers, devices, countries and a per-domain table
 - **Visits by time**: columns by hour of day and weekday
-- **Filters** by domain and period (today, yesterday, this week, 7 days, 30 days, month, year); the selection is remembered in the browser. Matomo only provides unique visitors for calendar periods (day, week, month), not for "last 7/30 days"
+- **Filters** by domain and period (today, yesterday, this week, 7, 30 or 90 days, this month, last month, year); the selection is remembered in the browser. Matomo only provides unique visitors for calendar periods (day, week, month), not for "last 7/30 days"
 - **Additional websites**: by default the overview only shows Matomo websites matching the YRewrite domains of this installation. Under Configuration you can enable additional websites from the same Matomo, e.g. externally managed sites
 - **Non-blocking and server-friendly**: the page appears immediately, sections load one after another via `rex-api-call=matomo_stats` (only one Matomo request at a time). Responses are cached server-side for 10 minutes (closed periods 6 hours), auto-refresh runs every 15 minutes only while the tab is visible; "Refresh" forces new data at most once per minute
 - **Open Matomo**: With personal access the user lands directly in Matomo, no login
 - **Direct Domain Links**: Quick access to specific domain statistics
+
+## 📈 Evaluation: KPIs, content browser, PDF report
+
+Under **Matomo → Evaluation** (admins only) you decide what the overview shows:
+
+- **KPIs**: choose from 20 Matomo metrics (visits, pageviews, downloads, site searches, bounce rate, returning visits, referrer shares …) as default and per website. Extra Matomo requests are only made when a selected KPI needs them.
+- **Sections**: content browser, site search, downloads, outlinks.
+- **Content labels** for the content browser and the PDF report:
+  - URL profiles of the URL addon get a label (e.g. "News", "Events"); suggestions come from the profile articles.
+  - Rules on record fields set a specific label, e.g. `news_type` contains `6, 21` → "Event report". Multi-value fields (comma, pipe, semicolon) are supported; the first matching rule wins.
+  - URL patterns for everything else: `/path/` (prefix), `*text*` (contains), `~regex~`.
+  - A label for regular REDAXO articles (resolved via YRewrite).
+- **PDF report** (requires the pdfout addon): "PDF report" on the overview creates a report for the selected website and period. Title and footer are configurable.
+
+The content browser uses the 2,000 most viewed addresses per website and period. Several addresses of the same record (old `?id=` addresses, tracking parameters) are merged.
 
 ## 🔐 API token
 

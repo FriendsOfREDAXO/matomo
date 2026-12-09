@@ -2,6 +2,14 @@
 
 Alle Änderungen am Matomo-AddOn für REDAXO. Die Versionen sind absteigend sortiert.
 
+## 2.17.0 – unveröffentlicht
+- **Neue Einstellungsseite „Auswertung“** (nur Admins): legt fest, was die Übersicht zeigt – für alle AddOn-Nutzer konfigurierbar, ohne Code
+- **Kennzahlen wählbar, auch je Website**: 20 Kennzahlen aus Matomo (Besuche, Seitenaufrufe, Downloads, Suchen, Absprungrate, wiederkehrende Besuche, Anteile nach Herkunft u. a.), als Standard und je Website. „Alle Websites“ führt die Auswahl zusammen. Zusatzdaten werden nur abgefragt, wenn eine gewählte Kennzahl sie braucht
+- **Inhalts-Browser**: alle aufgerufenen Inhalte mit Label, Filter je Label, Suche, Sortierung (Aufrufe, Besuche, Verweildauer, Titel), Link zur Seite und zum Bearbeiten. Labels kommen aus URL-Profilen des URL-AddOns (z. B. News, Termine), aus Regeln auf Feldern des Datensatzes (z. B. Kategorie 6 → „Veranstaltungsbericht“, auch bei Feldern mit mehreren Werten), aus Adressmustern und für normale Artikel aus einem eigenen Label. Mehrere Adressen eines Inhalts (alte `?id=`-Adressen, Parameter) werden zusammengefasst
+- **Neue Abschnitte**: Website-Suche, Downloads, ausgehende Links (einzeln abschaltbar)
+- **PDF-Bericht** (mit dem AddOn pdfout): Kennzahlen mit Vergleich, Verlauf, Inhalte je Label mit Top 10, Herkunft, Geräte, Länder, Suche, Downloads; Titel und Fußzeile einstellbar
+- **Neue Zeiträume**: „Letzte 90 Tage“ und „Letzter Monat“ (abgeschlossener Vormonat, für Monatsberichte)
+
 ## 2.16.2 – 2026-10-26
 - **JavaScript-Proxy übergibt die echte Besucher-IP**: Bisher kam nur `X-Forwarded-For` bei Matomo an, das Matomo ohne eigene Proxy-Konfiguration ignoriert – alle über den Proxy getrackten Besuche hatten die IP des REDAXO-Servers (falsche Standorte, zusammengelegte Besucher). Der Proxy sendet die IP jetzt wie der offizielle Matomo Tracker Proxy als `cip` mit dem Token aus der Einrichtung, auch in Sammelanfragen
 - **Lange Tracking-Anfragen** (über 2000 Zeichen, vom Tracker per POST gesendet) gingen über den Proxy verloren, weil der `Content-Type` fehlte
