@@ -110,7 +110,7 @@
     }
   }
 
-  var PARTS = ['summary', 'chart', 'pages', 'times', 'referrers', 'devices', 'countries'];
+  var PARTS = ['summary', 'chart', 'content', 'pages', 'times', 'referrers', 'devices', 'countries', 'search', 'downloads', 'outlinks'];
   var runId = 0;
 
   // Abschnitte nacheinander laden: es ist immer nur ein Matomo-Request unterwegs,
@@ -120,6 +120,10 @@
     var openLink = root.querySelector('[data-matomo-open]');
     if (openLink && cfg.openUrlAll) {
       openLink.setAttribute('href', cfg.openUrlAll);
+    }
+    var report = root.querySelector('[data-matomo-report]');
+    if (report && cfg.reportEndpoint) {
+      report.setAttribute('href', cfg.reportEndpoint + '&site=' + (state.site || 0) + '&range=' + encodeURIComponent(state.range));
     }
     var queue = PARTS.filter(function (part) { return !!partNode(part); });
     queue.forEach(function (part) { setLoading(part); if (part === 'summary') { setLoading('sites'); } });
@@ -161,9 +165,20 @@
 
   var RENDER = {};
 
+  function fmtValue(v, format) {
+    if (format === 'pct') { return fmtDec(v) + ' %'; }
+    if (format === 'dec') { return fmtDec(v); }
+    if (format === 'duration') { return fmtDuration(v); }
+    return fmtInt(v);
+  }
+
   RENDER.summary = function (data) {
     var c = data.current, p = data.previous;
-    var tiles = [
+    // Kacheln laut Einstellungen (data.tiles); ältere Cache-Einträge ohne tiles: feste acht Kacheln
+    var tiles = data.tiles ? data.tiles.map(function (tile) {
+      var noUnique = tile.key === 'unique' && data.has_unique === false;
+      return ['kpi_' + tile.key, noUnique ? '–' : fmtValue(tile.value, tile.format), noUnique ? '<span class="text-muted">' + esc(t('unique_unavailable')) + '</span>' : delta(tile.value, tile.previous, tile.invert), noUnique];
+    }) : [
       ['visits', fmtInt(c.visits), delta(c.visits, p.visits)],
       ['unique_visitors', data.has_unique === false ? '–' : fmtInt(c.unique), data.has_unique === false ? '<span class="text-muted">' + esc(t('unique_unavailable')) + '</span>' : delta(c.unique, p.unique), data.has_unique === false],
       ['actions', fmtInt(c.actions), delta(c.actions, p.actions)],
@@ -278,6 +293,85 @@
       extra: function (r) { return fmtDuration(r.avg_time); }
     }));
   };
+
+  // Website-Suche, Downloads, ausgehende Links: Ranglisten
+  ['search', 'downloads', 'outlinks'].forEach(function (part) {
+    RENDER[part] = function (data) {
+      fillCard(part, bars(data.rows, {
+        value: 'value',
+        label: function (r) { return part === 'search' ? '<strong>' + esc(r.label) + '</strong>' : esc(r.label.replace(/^https?:\/\//, '')); }
+      }));
+    };
+  });
+
+  // Inhalts-Browser: alle aufgerufenen Inhalte mit Label (News, Veranstaltungsbericht …), filtern, suchen, sortieren
+  var PAGE_SIZE = 25;
+  var content = { data: null, label: null, query: '', sort: 'hits', shown: PAGE_SIZE };
+
+  RENDER.content = function (data) {
+    var body = bodyOf('content');
+    if (!body) { return; }
+    body.classList.remove('is-loading');
+    content.data = data;
+    content.shown = PAGE_SIZE;
+    if (!data.rows || !data.rows.length) { setEmpty('content'); return; }
+    if (content.label !== null && !data.labels.some(function (l) { return l.label === content.label; })) { content.label = null; }
+    var total = data.labels.reduce(function (sum, l) { return sum + l.hits; }, 0) || 1;
+    var chips = '<button type="button" class="btn btn-xs ' + (content.label === null ? 'btn-primary' : 'btn-default') + '" data-mov-all>' + esc(t('content_all')) + ' <small>' + fmtInt(data.rows.length) + '</small></button>'
+      + data.labels.map(function (l) {
+        var count = data.rows.filter(function (r) { return r.label === l.label; }).length;
+        return '<button type="button" class="btn btn-xs ' + (content.label === l.label ? 'btn-primary' : 'btn-default') + '" data-mov-label="' + esc(l.label) + '" title="' + fmtDec(l.hits / total * 100) + ' % ' + esc(t('hits')) + '">'
+          + esc(l.label || t('content_unlabeled')) + ' <small>' + fmtInt(count) + '</small></button>';
+      }).join(' ');
+    body.innerHTML = '<div class="matomo-ov-content-tools"><div class="matomo-ov-chips">' + chips + '</div>'
+      + '<div class="matomo-ov-content-search"><input type="search" class="form-control input-sm" data-mov-query placeholder="' + esc(t('content_search')) + '" value="' + esc(content.query) + '">'
+      + '<select class="form-control input-sm" data-mov-sort>'
+      + [['hits', 'content_sort_hits'], ['visits', 'content_sort_visits'], ['avg_time', 'content_sort_time'], ['title', 'content_sort_title']].map(function (o) {
+        return '<option value="' + o[0] + '"' + (content.sort === o[0] ? ' selected' : '') + '>' + esc(t(o[1])) + '</option>';
+      }).join('') + '</select></div></div><div data-mov-list></div>';
+    body.querySelectorAll('[data-mov-label], [data-mov-all]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        content.label = btn.hasAttribute('data-mov-all') ? null : btn.getAttribute('data-mov-label');
+        RENDER.content(content.data);
+      });
+    });
+    body.querySelector('[data-mov-query]').addEventListener('input', function (e) { content.query = e.target.value; content.shown = PAGE_SIZE; contentList(); });
+    body.querySelector('[data-mov-sort]').addEventListener('change', function (e) { content.sort = e.target.value; content.shown = PAGE_SIZE; contentList(); });
+    contentList();
+  };
+
+  function contentList() {
+    var body = bodyOf('content'), list = body.querySelector('[data-mov-list]');
+    var q = content.query.trim().toLowerCase();
+    var rows = content.data.rows.filter(function (r) {
+      return (content.label === null || r.label === content.label)
+        && (!q || (r.title + ' ' + r.path).toLowerCase().indexOf(q) >= 0);
+    });
+    rows = rows.slice().sort(function (a, b) {
+      if (content.sort === 'title') { return (a.title || a.path).localeCompare(b.title || b.path, cfg.locale || undefined); }
+      return (b[content.sort] || 0) - (a[content.sort] || 0);
+    });
+    if (!rows.length) { list.innerHTML = '<div class="matomo-ov-empty">' + esc(t('no_data')) + '</div>'; return; }
+    var max = rows.reduce(function (m, r) { return Math.max(m, r.hits); }, 0) || 1;
+    var html = '<div class="table-responsive"><table class="matomo-ov-content"><thead><tr><th>#</th><th>' + esc(t('page')) + '</th><th class="num">' + esc(t('hits')) + '</th><th class="num">' + esc(t('visits')) + '</th><th class="num">' + esc(t('content_avg_time')) + '</th><th></th></tr></thead><tbody>';
+    rows.slice(0, content.shown).forEach(function (r, i) {
+      var name = r.title ? esc(r.title) : (r.path === '/' ? esc(t('page_home')) : esc(r.path));
+      html += '<tr><td class="text-muted">' + (i + 1) + '</td><td>'
+        + (r.label && content.label === null ? '<span class="label label-default matomo-ov-label">' + esc(r.label) + '</span> ' : '')
+        + '<strong>' + name + '</strong><br><small class="text-muted">' + (state.site === 0 && r.host ? esc(r.host) + ' · ' : '') + esc(r.path)
+        + (r.urls > 1 ? ' · ' + esc(t('content_urls').replace('{0}', r.urls)) : '') + '</small>'
+        + '<span class="matomo-ov-bar-track"><span class="matomo-ov-bar-fill" style="width:' + Math.max(1, r.hits / max * 100).toFixed(2) + '%"></span></span></td>'
+        + '<td class="num">' + fmtInt(r.hits) + '</td><td class="num">' + fmtInt(r.visits) + '</td><td class="num">' + fmtDuration(r.avg_time) + '</td>'
+        + '<td class="num matomo-ov-content-actions"><a class="btn btn-default btn-xs" target="_blank" rel="noopener" href="' + esc(r.url.indexOf('http') === 0 ? r.url : 'https://' + r.url) + '" title="' + esc(t('content_open_page')) + '"><i class="fa fa-external-link-alt"></i></a>'
+        + (r.edit ? ' <a class="btn btn-default btn-xs" href="' + esc(r.edit) + '" title="' + esc(t('content_edit')) + '"><i class="fa fa-pencil-alt"></i></a>' : '') + '</td></tr>';
+    });
+    html += '</tbody></table></div><p class="matomo-ov-content-foot text-muted">' + esc(t('content_count').replace('{0}', fmtInt(Math.min(content.shown, rows.length))).replace('{1}', fmtInt(rows.length)));
+    if (rows.length > content.shown) { html += ' <button type="button" class="btn btn-default btn-xs" data-mov-more>' + esc(t('content_more')) + '</button>'; }
+    if (content.data.rows.length >= content.data.limit) { html += '<br><small>' + esc(t('content_limit_hint').replace('{0}', fmtInt(content.data.limit))) + '</small>'; }
+    list.innerHTML = html + '</p>';
+    var more = list.querySelector('[data-mov-more]');
+    if (more) { more.addEventListener('click', function () { content.shown += PAGE_SIZE * 2; contentList(); }); }
+  }
 
   RENDER.referrers = function (data) {
     var html = bars(data.types, { value: 'visits', kind: 'referrers' });

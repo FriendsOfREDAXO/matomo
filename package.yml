@@ -1,5 +1,5 @@
 package: matomo
-version: '2.16.2'
+version: '2.17.0'
 author: 'Friends Of REDAXO'
 supportpage: https://github.com/FriendsOfREDAXO/matomo
 
@@ -11,6 +11,7 @@ page:
     subpages:
         overview: { title: 'translate:matomo_overview', icon: 'rex-icon rex-icon-template', perm: matomo[overview]}
         settings: { title: 'translate:matomo_settings', icon: 'rex-icon fa-magic', perm: admin}
+        evaluation: { title: 'translate:matomo_evaluation', icon: 'rex-icon fa-chart-bar', perm: admin}
         domains: { title: 'translate:matomo_domains', icon: 'rex-icon rex-icon-structure', perm: admin}
         config: { title: 'translate:matomo_config', icon: 'rex-icon rex-icon-config', perm: admin}
         help: { title: 'translate:matomo_help', itemclass: pull-right, icon: 'rex-icon fa-question-circle', subPath: README.md}        
@@ -37,3 +38,5 @@ default_config:
     server_side_tracking: false
     server_side_site_id: 0
     event_tracking_js: false
+    report_title: ''
+    report_footer: ''

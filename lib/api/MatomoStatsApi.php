@@ -29,12 +29,15 @@ class MatomoStatsApi extends rex_api_function
 {
     protected $published = false;
 
-    private const RANGES = ['today', 'yesterday', 'week', 'last7', 'last30', 'month', 'year'];
+    public const RANGES = ['today', 'yesterday', 'week', 'last7', 'last30', 'last90', 'month', 'lastmonth', 'year'];
 
     /** Cache-Dauer in Sekunden: Zeiträume mit heutigem Tag ändern sich, abgeschlossene nicht. */
     private const TTL_LIVE = 600;
     private const TTL_CLOSED = 21600;
     private const REFRESH_MIN_AGE = 60;
+
+    /** Höchstzahl Adressen je Website für den Inhalts-Browser (nach Aufrufen sortiert) */
+    private const CONTENT_LIMIT = 2000;
 
     public function execute()
     {
@@ -93,7 +96,7 @@ class MatomoStatsApi extends rex_api_function
             $range = 'last7';
         }
         $cacheFile = self::cacheFile($part, $range, array_map(static fn (array $s): int => (int) $s['idsite'], $sites));
-        $ttl = 'yesterday' === $range ? self::TTL_CLOSED : self::TTL_LIVE;
+        $ttl = in_array($range, ['yesterday', 'lastmonth'], true) ? self::TTL_CLOSED : self::TTL_LIVE;
         $age = is_file($cacheFile) ? time() - (int) filemtime($cacheFile) : PHP_INT_MAX;
         $force = $refresh && $age > self::REFRESH_MIN_AGE;
         if (!$force && $age < $ttl) {
@@ -113,6 +116,10 @@ class MatomoStatsApi extends rex_api_function
             'devices' => self::simpleList($api, $sites, $range, 'DevicesDetection.getType', 8),
             'countries' => self::simpleList($api, $sites, $range, 'UserCountry.getCountry', 8, true),
             'times' => self::times($api, $sites, $range),
+            'content' => self::content($api, $sites, $range),
+            'search' => self::actionList($api, $sites, $range, 'Actions.getSiteSearchKeywords', 'nb_visits', 15),
+            'downloads' => self::actionList($api, $sites, $range, 'Actions.getDownloads', 'nb_hits', 15),
+            'outlinks' => self::actionList($api, $sites, $range, 'Actions.getOutlinks', 'nb_hits', 15),
             default => throw new Exception('Unbekannter Abschnitt'),
         };
         $payload = ['success' => true, 'part' => $part, 'data' => $data, 'cached' => false, 'age' => 0];
@@ -159,7 +166,9 @@ class MatomoStatsApi extends rex_api_function
     private static function cacheFile(string $part, string $range, array $siteIds): string
     {
         sort($siteIds);
-        return rex_path::addonCache('matomo', 'stats/' . $part . '-' . $range . '-' . md5(implode(',', $siteIds)) . '.json');
+        // Kennzahlen-Auswahl und Labels gehören zum Schlüssel: nach dem Speichern der Einstellungen gibt es frische Daten
+        $config = in_array($part, ['summary', 'content'], true) ? json_encode([rex_config::get('matomo', Kpis::CONFIG_KEY, []), rex_config::get('matomo', ContentLabels::CONFIG_KEY, [])]) : '';
+        return rex_path::addonCache('matomo', 'stats/' . $part . '-' . $range . '-' . md5(implode(',', $siteIds) . '|' . $config) . '.json');
     }
 
     /**
@@ -242,6 +251,15 @@ class MatomoStatsApi extends rex_api_function
                     'previous' => ['period' => 'month', 'date' => $fmt($prevStart)],
                     'series' => ['period' => 'day', 'date' => $fmt($start) . ',' . $fmt($today), 'kind' => 'day'],
                 ];
+            case 'lastmonth':
+                // abgeschlossener Vormonat (typisch für Monatsberichte)
+                $start = $today->modify('first day of previous month');
+                $end = $today->modify('last day of previous month');
+                return [
+                    'current' => ['period' => 'month', 'date' => $fmt($start)],
+                    'previous' => ['period' => 'month', 'date' => $fmt($start->modify('first day of previous month'))],
+                    'series' => ['period' => 'day', 'date' => $fmt($start) . ',' . $fmt($end), 'kind' => 'day'],
+                ];
             case 'year':
                 $start = $today->modify('first day of january this year');
                 return [
@@ -249,10 +267,11 @@ class MatomoStatsApi extends rex_api_function
                     'previous' => ['period' => 'year', 'date' => $fmt($start->modify('-1 year'))],
                     'series' => ['period' => 'month', 'date' => $fmt($start) . ',' . $fmt($today), 'kind' => 'month'],
                 ];
+            case 'last90':
             case 'last30':
             case 'last7':
             default:
-                $days = 'last30' === $range ? 30 : 7;
+                $days = 'last90' === $range ? 90 : ('last30' === $range ? 30 : 7);
                 $start = $today->sub(new DateInterval('P' . ($days - 1) . 'D'));
                 $prevEnd = $start->sub(new DateInterval('P1D'));
                 $prevStart = $prevEnd->sub(new DateInterval('P' . ($days - 1) . 'D'));
@@ -306,9 +325,43 @@ class MatomoStatsApi extends rex_api_function
             }
         }
 
+        // Kacheln: gewählte Kennzahlen (je Website einstellbar), Zusatzquellen nur bei Bedarf
+        $keys = Kpis::forSites(array_map(static fn (array $s): int => (int) $s['idsite'], $sites));
+        $sources = Kpis::sources($keys);
+        $rawCur = [];
+        $rawPrev = [];
+        if ([] !== $sources) {
+            $extra = [];
+            foreach ($sites as $site) {
+                foreach ($sources as $source) {
+                    $extra[] = [$source, 'cur', Kpis::request($source, (int) $site['idsite'], $r['current'])];
+                    $extra[] = [$source, 'prev', Kpis::request($source, (int) $site['idsite'], $r['previous'])];
+                }
+            }
+            foreach ($api->bulk(array_column($extra, 2)) as $i => $result) {
+                [$source, $which] = $extra[$i];
+                foreach (Kpis::raw($source, $result) as $k => $v) {
+                    if ('cur' === $which) {
+                        $rawCur[$k] = ($rawCur[$k] ?? 0) + $v;
+                    } else {
+                        $rawPrev[$k] = ($rawPrev[$k] ?? 0) + $v;
+                    }
+                }
+            }
+        }
+        $finishedCur = self::finish($current);
+        $finishedPrev = self::finish($previous);
+        $tiles = [];
+        $valuesCur = Kpis::values($keys, $finishedCur, $rawCur);
+        $valuesPrev = Kpis::values($keys, $finishedPrev, $rawPrev);
+        foreach ($keys as $key) {
+            $tiles[] = ['key' => $key, 'value' => $valuesCur[$key], 'previous' => $valuesPrev[$key], 'format' => Kpis::CATALOG[$key][1], 'invert' => Kpis::CATALOG[$key][2]];
+        }
+
         return [
-            'current' => self::finish($current),
-            'previous' => self::finish($previous),
+            'current' => $finishedCur,
+            'previous' => $finishedPrev,
+            'tiles' => $tiles,
             'sites' => $perSite,
             'range' => $r['current'],
             'has_unique' => $hasUnique,
@@ -441,6 +494,111 @@ class MatomoStatsApi extends rex_api_function
             $entry['title'] = self::articleTitle($entry['url']);
             unset($entry['time']);
             $rows[] = $entry;
+        }
+        return ['rows' => $rows];
+    }
+
+    /**
+     * Inhalte mit Label (News, Veranstaltung, Seite …): alle aufgerufenen Seiten, je Inhalt zusammengefasst.
+     * Grundlage für den Inhalts-Browser und den PDF-Bericht.
+     *
+     * @param list<array<string, mixed>> $sites
+     * @return array<string, mixed>
+     * @throws Exception
+     */
+    private static function content(MatomoApi $api, array $sites, string $range): array
+    {
+        $r = self::resolveRange($range)['current'];
+        $requests = [];
+        foreach ($sites as $site) {
+            $requests[] = ['method' => 'Actions.getPageUrls', 'idSite' => (int) $site['idsite'], 'flat' => 1, 'filter_limit' => self::CONTENT_LIMIT, 'filter_sort_column' => 'nb_hits'] + $r;
+        }
+        $merged = [];
+        foreach ($api->bulk($requests) as $i => $result) {
+            $host = (string) parse_url((string) ($sites[$i]['main_url'] ?? ''), PHP_URL_HOST);
+            $rows = [];
+            foreach (is_array($result) ? $result : [] as $row) {
+                if (is_array($row) && '' !== (string) ($row['url'] ?? '')) {
+                    $rows[] = $row;
+                }
+            }
+            $resolved = ContentLabels::resolve(array_values(array_unique(array_map(static fn (array $row): string => (string) $row['url'], $rows))), $host);
+            foreach ($rows as $row) {
+                $url = (string) $row['url'];
+                $info = $resolved[$url] ?? ['key' => 'path:' . $url, 'label' => '', 'title' => '', 'edit' => ''];
+                $key = (int) $sites[$i]['idsite'] . '|' . $info['key'];
+                $entry = $merged[$key] ?? ['title' => $info['title'], 'label' => $info['label'], 'url' => $url, 'path' => self::pathOf($url), 'host' => $host, 'edit' => $info['edit'], 'hits' => 0, 'visits' => 0, 'time' => 0, 'urls' => 0, 'top' => 0];
+                $hits = (int) ($row['nb_hits'] ?? 0);
+                // die meistgenutzte Adresse gilt als Adresse des Inhalts
+                if ($hits > $entry['top']) {
+                    $entry['url'] = $url;
+                    $entry['path'] = self::pathOf($url);
+                    $entry['top'] = $hits;
+                }
+                $entry['hits'] += $hits;
+                $entry['visits'] += (int) ($row['nb_visits'] ?? 0);
+                $entry['time'] += (int) ($row['sum_time_spent'] ?? 0);
+                ++$entry['urls'];
+                $merged[$key] = $entry;
+            }
+        }
+        usort($merged, static fn (array $a, array $b): int => $b['hits'] <=> $a['hits']);
+        $rows = [];
+        $labels = [];
+        foreach ($merged as $entry) {
+            $entry['avg_time'] = $entry['hits'] > 0 ? (int) round($entry['time'] / $entry['hits']) : 0;
+            unset($entry['time'], $entry['top']);
+            $rows[] = $entry;
+            $labels[$entry['label']] = ($labels[$entry['label']] ?? 0) + $entry['hits'];
+        }
+        arsort($labels);
+        $labelRows = [];
+        foreach ($labels as $label => $hits) {
+            $labelRows[] = ['label' => (string) $label, 'hits' => $hits];
+        }
+        return ['rows' => $rows, 'labels' => $labelRows, 'limit' => self::CONTENT_LIMIT];
+    }
+
+    /** Pfad mit Query (alte Adressen wie ?news=123 bleiben unterscheidbar) */
+    private static function pathOf(string $url): string
+    {
+        $query = (string) parse_url($url, PHP_URL_QUERY);
+        return (string) parse_url($url, PHP_URL_PATH) . ('' !== $query ? '?' . $query : '');
+    }
+
+    /**
+     * Liste aus der Actions-API (Website-Suche, Downloads, ausgehende Links), über alle Websites zusammengefasst.
+     *
+     * @param list<array<string, mixed>> $sites
+     * @return array<string, mixed>
+     * @throws Exception
+     */
+    private static function actionList(MatomoApi $api, array $sites, string $range, string $method, string $metric, int $limit): array
+    {
+        $r = self::resolveRange($range)['current'];
+        $requests = [];
+        foreach ($sites as $site) {
+            $requests[] = ['method' => $method, 'idSite' => (int) $site['idsite'], 'flat' => 1, 'filter_limit' => 50, 'filter_sort_column' => $metric] + $r;
+        }
+        $values = [];
+        foreach ($api->bulk($requests) as $result) {
+            foreach (is_array($result) ? $result : [] as $row) {
+                if (!is_array($row)) {
+                    continue;
+                }
+                $label = (string) ($row['url'] ?? $row['label'] ?? '');
+                if ('' === $label) {
+                    continue;
+                }
+                $values[$label] = ($values[$label] ?? 0) + (int) ($row[$metric] ?? 0);
+            }
+        }
+        arsort($values);
+        $rows = [];
+        foreach (array_slice($values, 0, $limit, true) as $label => $value) {
+            if ($value > 0) {
+                $rows[] = ['label' => (string) $label, 'value' => $value];
+            }
         }
         return ['rows' => $rows];
     }

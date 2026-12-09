@@ -2,7 +2,9 @@
 
 use FriendsOfRedaxo\Matomo\AdminReset;
 use FriendsOfRedaxo\Matomo\AutoLogin;
+use FriendsOfRedaxo\Matomo\Kpis;
 use FriendsOfRedaxo\Matomo\MatomoApi;
+use FriendsOfRedaxo\Matomo\MatomoReport;
 use FriendsOfRedaxo\Matomo\MatomoStatsApi;
 use FriendsOfRedaxo\Matomo\UserAccess;
 
@@ -77,7 +79,9 @@ $ranges = [
     'week' => $addon->i18n('matomo_range_week'),
     'last7' => $addon->i18n('matomo_range_last7'),
     'last30' => $addon->i18n('matomo_range_last30'),
+    'last90' => $addon->i18n('matomo_range_last90'),
     'month' => $addon->i18n('matomo_range_month'),
+    'lastmonth' => $addon->i18n('matomo_range_lastmonth'),
     'year' => $addon->i18n('matomo_range_year'),
 ];
 
@@ -89,6 +93,13 @@ foreach ([
 ] as $key) {
     $i18n[$key] = $addon->i18n('matomo_ov_' . $key);
 }
+foreach (['all', 'unlabeled', 'search', 'sort_hits', 'sort_visits', 'sort_time', 'sort_title', 'open_page', 'edit', 'urls', 'count', 'more', 'limit_hint', 'avg_time'] as $key) {
+    $i18n['content_' . $key] = $addon->i18n('matomo_content_' . $key);
+}
+foreach (array_keys(Kpis::CATALOG) as $key) {
+    $i18n['kpi_' . $key] = $addon->i18n('matomo_kpi_' . $key);
+}
+$cards = MatomoReport::cards();
 
 $config = [
     'endpoint' => rex_url::backendController(['rex-api-call' => 'matomo_stats']),
@@ -101,6 +112,7 @@ $config = [
     'autoLogin' => AutoLogin::credentialsForCurrentUser(),
     'showTopPages' => (bool) rex_config::get('matomo', 'show_top_pages', true),
     'locale' => str_replace('_', '-', rex_i18n::getLocale()),
+    'reportEndpoint' => MatomoReport::available() ? rex_url::backendController(['rex-api-call' => 'matomo_report']) : '',
     'i18n' => $i18n,
 ];
 
@@ -131,6 +143,9 @@ $card = static function (string $id, string $title, string $icon, string $extra 
             <span class="matomo-ov-updated text-muted" data-matomo-updated></span>
         </div>
         <div class="matomo-ov-actions">
+            <?php if ('' !== $config['reportEndpoint']): ?>
+                <a href="<?= rex_escape($config['reportEndpoint']) ?>" class="btn btn-default btn-sm" data-matomo-report><i class="fa fa-file-pdf"></i> <?= $addon->i18n('matomo_report_button') ?></a>
+            <?php endif; ?>
             <?php if (null !== $config['autoLogin']): ?>
                 <?= AutoLogin::form(0, $addon->i18n('matomo_open_matomo')) ?>
             <?php else: ?>
@@ -143,12 +158,16 @@ $card = static function (string $id, string $title, string $icon, string $extra 
     </div>
 
     <div class="matomo-ov-kpis" data-matomo-part="summary">
-        <?php for ($i = 0; $i < 8; ++$i): ?>
+        <?php for ($i = 0, $n = count(Kpis::forSites(array_column($config['sites'], 'id'))); $i < $n; ++$i): ?>
             <div class="matomo-ov-kpi"><div class="matomo-ov-skeleton"></div></div>
         <?php endfor; ?>
     </div>
 
     <?= $card('chart', $addon->i18n('matomo_ov_trend'), 'fa-chart-line', '<span class="matomo-ov-card-tools"><button type="button" class="btn btn-link btn-xs" data-matomo-toggle-table>' . rex_escape($addon->i18n('matomo_ov_table_view')) . '</button></span>') ?>
+
+    <?php if ($cards['content']): ?>
+        <?= $card('content', $addon->i18n('matomo_card_content'), 'fa-newspaper') ?>
+    <?php endif; ?>
 
     <div class="matomo-ov-grid">
         <?php if ($config['showTopPages']): ?>
@@ -158,6 +177,11 @@ $card = static function (string $id, string $title, string $icon, string $extra 
         <?= $card('referrers', $addon->i18n('matomo_ov_referrers'), 'fa-share-alt') ?>
         <?= $card('devices', $addon->i18n('matomo_ov_devices'), 'fa-mobile-alt') ?>
         <?= $card('countries', $addon->i18n('matomo_ov_countries'), 'fa-globe') ?>
+        <?php foreach (['search' => 'fa-search', 'downloads' => 'fa-download', 'outlinks' => 'fa-external-link-alt'] as $key => $icon): ?>
+            <?php if ($cards[$key]): ?>
+                <?= $card($key, $addon->i18n('matomo_card_' . $key), $icon) ?>
+            <?php endif; ?>
+        <?php endforeach; ?>
     </div>
 
     <?= $card('sites', $addon->i18n('matomo_domain_statistics'), 'fa-sitemap') ?>
