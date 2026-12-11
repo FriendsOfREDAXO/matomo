@@ -181,24 +181,24 @@ matomo_copy_code = Copy code
 matomo_close = Close
 matomo_tracking_code_not_found = Tracking code not found
 matomo_tracking_code_label = Tracking code for your website
-matomo_tracking_note = Important note
-matomo_tracking_privacy_note = Please integrate a consent manager for GDPR compliance
+matomo_tracking_note = Note
+matomo_tracking_privacy_note = Only output the code after consent, most easily via Consent Manager or Consent Kit (page “Setup”).
 
-# Consent Manager
+# Privacy & consent (domains page)
 matomo_consent_title = Privacy & Consent
-matomo_consent_recommendation = A consent manager is recommended for GDPR-compliant tracking.
-matomo_consent_addon_recommendation = Recommended AddOn
-matomo_consent_manager_desc = Manages cookie consents and integrates with Matomo
-matomo_consent_important = Important
-matomo_consent_manual_integration = The tracking code must be manually integrated into templates.
-matomo_consent_manager_active = Consent Manager is installed and active.
+matomo_consent_recommendation = For privacy-compliant tracking we recommend a consent tool:
+matomo_consent_manager_desc = manages consents, proven and widely used
+matomo_consent_kit_desc = lightweight consent management with variants per domain
+matomo_consent_auto_info = Once one of them is installed, the Matomo AddOn creates the service there, including tracking code and cookie details (page “Setup”, step consent tool).
+matomo_consent_active_info = Matomo is embedded via the consent tool. Registration and site ID on the “Setup” page, step consent tool.
+matomo_consent_registered = Matomo registered
+matomo_consent_not_registered = Matomo not registered yet
+matomo_consent_setup_link = Go to setup
 
 # Tracking Code
 matomo_tracking_code_title = Tracking Code
 matomo_tracking_site_id = Site ID
 matomo_tracking_code_label = Code for Template
-matomo_tracking_note = Note
-matomo_tracking_privacy_note = Please observe privacy regulations and obtain user consent if necessary.
 matomo_tracking_code_not_found = Tracking code could not be loaded.
 
 # Config page - Dashboard Settings
