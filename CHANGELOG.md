@@ -2,6 +2,11 @@
 
 Alle Änderungen am Matomo-AddOn für REDAXO. Die Versionen sind absteigend sortiert.
 
+## 2.17.1 – 2026-12-11
+- **Domains-Seite: Hinweis „Datenschutz & Consent“ überarbeitet**: keine Warnung mehr. Ist Consent Manager oder Consent Kit aktiv, zeigt das Feld das Tool und ob Matomo dort registriert ist; sonst empfiehlt es beide Tools. Der veraltete Hinweis, der Tracking-Code müsse manuell in die Templates, entfällt – das AddOn registriert Matomo samt Tracking-Code im Consent-Tool (Seite „Einrichtung“)
+- Consent Kit wird auf der Domains-Seite erkannt (bisher nur Consent Manager)
+- Doppelte Sprachschlüssel zum Consent-Hinweis und Tracking-Hinweis entfernt
+
 ## 2.17.0 – 2026-12-09
 - **Neue Einstellungsseite „Auswertung“** (nur Admins): legt fest, was die Übersicht zeigt – für alle AddOn-Nutzer konfigurierbar, ohne Code
 - **Kennzahlen wählbar, auch je Website**: 20 Kennzahlen aus Matomo (Besuche, Seitenaufrufe, Downloads, Suchen, Absprungrate, wiederkehrende Besuche, Anteile nach Herkunft u. a.), als Standard und je Website. „Alle Websites“ führt die Auswahl zusammen. Zusatzdaten werden nur abgefragt, wenn eine gewählte Kennzahl sie braucht

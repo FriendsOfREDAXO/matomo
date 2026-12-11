@@ -161,17 +161,19 @@ matomo_close = Schließen
 matomo_curl_not_available = cURL ist auf diesem Server nicht verfügbar. Das AddOn verwendet eine performante Fallback-Lösung (Stream Socket Client) für Tracking-Requests.
 matomo_tracking_code_not_found = Tracking Code nicht gefunden
 matomo_tracking_code_label = Tracking Code für Ihre Website
-matomo_tracking_note = Wichtiger Hinweis
-matomo_tracking_privacy_note = Bitte integrieren Sie einen Consent-Manager für DSGVO-Konformität
+matomo_tracking_note = Hinweis
+matomo_tracking_privacy_note = Den Code nur nach Einwilligung ausspielen, am einfachsten über Consent Manager oder Consent Kit (Seite „Einrichtung“).
 
-# Consent Manager
-matomo_consent_title = Consent Manager Empfehlung
-matomo_consent_recommendation = Für eine DSGVO-konforme Nutzung von Matomo sollten Sie einen Consent-Manager verwenden.
-matomo_consent_addon_recommendation = Empfohlene REDAXO AddOns
-matomo_consent_manager_desc = Professionelle Cookie-Verwaltung mit Matomo-Integration
-matomo_cookie_notice_desc = Einfache Cookie-Hinweise für kleinere Websites
-matomo_consent_important = Wichtig
-matomo_consent_manual_integration = Der Tracking Code muss manuell in Ihre Templates eingefügt werden - eine automatische Einbindung erfolgt nicht.
+# Datenschutz & Consent (Domains-Seite)
+matomo_consent_title = Datenschutz & Consent
+matomo_consent_recommendation = Für datenschutzkonformes Tracking empfehlen wir ein Consent-Tool:
+matomo_consent_manager_desc = verwaltet Einwilligungen, bewährt und weit verbreitet
+matomo_consent_kit_desc = schlanke Einwilligungsverwaltung mit Varianten je Domain
+matomo_consent_auto_info = Ist eines davon installiert, legt das Matomo-AddOn den Dienst samt Tracking-Code und Cookie-Angaben dort an (Seite „Einrichtung“, Schritt Consent-Tool).
+matomo_consent_active_info = Matomo wird über das Consent-Tool eingebunden. Registrierung und Site-ID auf der Seite „Einrichtung“, Schritt Consent-Tool.
+matomo_consent_registered = Matomo registriert
+matomo_consent_not_registered = Matomo noch nicht registriert
+matomo_consent_setup_link = Zur Einrichtung
 
 
 
@@ -195,21 +197,11 @@ matomo_last_update = Letzte Aktualisierung
 # Dashboard page
 matomo_goto_overview = Zur Statistik Übersicht
 
-# Consent Manager
-matomo_consent_title = Datenschutz & Consent
-matomo_consent_recommendation = Für DSGVO-konformes Tracking wird ein Consent Manager empfohlen.
-matomo_consent_addon_recommendation = Empfohlenes AddOn
-matomo_consent_manager_desc = Verwaltet Cookie-Zustimmungen und integriert sich mit Matomo
-matomo_consent_important = Wichtig
-matomo_consent_manual_integration = Der Tracking-Code muss manuell in die Templates integriert werden.
-matomo_consent_manager_active = Consent Manager ist installiert und aktiv.
 
 # Tracking Code
 matomo_tracking_code_title = Tracking Code
 matomo_tracking_site_id = Site-ID
 matomo_tracking_code_label = Code für consent manager
-matomo_tracking_note = Hinweis
-matomo_tracking_privacy_note = Bitte beachten Sie die Datenschutzbestimmungen und holen Sie ggf. die Zustimmung der Nutzer ein.
 matomo_tracking_code_not_found = Tracking-Code konnte nicht geladen werden.
 
 # Help section

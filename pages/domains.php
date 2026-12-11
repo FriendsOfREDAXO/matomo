@@ -1,5 +1,6 @@
 <?php
 
+use FriendsOfRedaxo\Matomo\ConsentRegistration;
 use FriendsOfRedaxo\Matomo\MatomoApi;
 use FriendsOfRedaxo\Matomo\UserAccess;
 use FriendsOfRedaxo\Matomo\YRewriteHelper;
@@ -177,7 +178,8 @@ if (!$matomo_ready) {
 $sites = [];
 $tracking_codes = [];
 $proxy_enabled = (bool) rex_config::get('matomo', 'proxy_enabled', false);
-$consent_manager_available = rex_addon::exists('consent_manager') && rex_addon::get('consent_manager')->isAvailable();
+$consent_tools = ConsentRegistration::availableTools();
+$consent_names = ['consent_manager' => 'Consent Manager', 'consent_kit' => 'Consent Kit'];
 
 try {
     $api = new MatomoApi($matomo_url, $admin_token);
@@ -378,36 +380,35 @@ try {
             </div>
         </div>
         
-        <!-- Consent Manager Empfehlung -->
-        <?php if ($consent_manager_available): ?>
-        <div class="panel panel-success">
+        <!-- Datenschutz & Consent: erkanntes Consent-Tool oder Empfehlung (ohne Warnung) -->
+        <div class="panel panel-default">
             <div class="panel-heading">
-                <h3 class="panel-title">✅ Consent Manager</h3>
+                <h3 class="panel-title"><i class="fa fa-shield"></i> <?= $addon->i18n('matomo_consent_title') ?></h3>
             </div>
             <div class="panel-body">
-                <p><?= $addon->i18n('matomo_consent_manager_active') ?></p>
-                <a href="<?= rex_url::currentBackendPage(['page' => 'consent_manager']) ?>" class="btn btn-primary btn-sm">
-                    <i class="fa fa-shield"></i> Consent Manager öffnen
-                </a>
+                <?php if ([] !== $consent_tools): ?>
+                    <ul class="list-unstyled">
+                        <?php foreach ($consent_tools as $tool): ?>
+                            <li style="margin-bottom:6px">
+                                <a href="<?= rex_url::backendPage($tool) ?>"><strong><?= rex_escape($consent_names[$tool] ?? $tool) ?></strong></a>
+                                <?= ConsentRegistration::isRegistered($tool)
+                                    ? '<span class="label label-success">' . $addon->i18n('matomo_consent_registered') . '</span>'
+                                    : '<span class="label label-default">' . $addon->i18n('matomo_consent_not_registered') . '</span>' ?>
+                            </li>
+                        <?php endforeach; ?>
+                    </ul>
+                    <p><?= $addon->i18n('matomo_consent_active_info') ?></p>
+                <?php else: ?>
+                    <p><?= $addon->i18n('matomo_consent_recommendation') ?></p>
+                    <ul>
+                        <li><strong>Consent Manager</strong> – <?= $addon->i18n('matomo_consent_manager_desc') ?></li>
+                        <li><strong>Consent Kit</strong> – <?= $addon->i18n('matomo_consent_kit_desc') ?></li>
+                    </ul>
+                    <p><?= $addon->i18n('matomo_consent_auto_info') ?></p>
+                <?php endif; ?>
+                <a href="<?= rex_url::backendPage('matomo/settings') ?>" class="btn btn-default btn-sm"><i class="fa fa-cog"></i> <?= $addon->i18n('matomo_consent_setup_link') ?></a>
             </div>
         </div>
-        <?php else: ?>
-        <div class="panel panel-warning">
-            <div class="panel-heading">
-                <h3 class="panel-title">⚠️ <?= $addon->i18n('matomo_consent_title') ?></h3>
-            </div>
-            <div class="panel-body">
-                <p><?= $addon->i18n('matomo_consent_recommendation') ?></p>
-                <p><strong><?= $addon->i18n('matomo_consent_addon_recommendation') ?>:</strong></p>
-                <ul>
-                    <li><strong>Consent Manager</strong> - <?= $addon->i18n('matomo_consent_manager_desc') ?></li>
-                </ul>
-                <div class="alert alert-info">
-                    <strong><?= $addon->i18n('matomo_consent_important') ?>:</strong> <?= $addon->i18n('matomo_consent_manual_integration') ?>
-                </div>
-            </div>
-        </div>
-        <?php endif; ?>
 
         <!-- Tracking Code Anzeige -->
         <div class="panel panel-info" id="tracking-panel" style="display: none;">
