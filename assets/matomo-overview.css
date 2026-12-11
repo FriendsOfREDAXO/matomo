@@ -91,3 +91,19 @@
 .matomo-ov-cols .mov-axis text { fill: var(--mov-muted); font-size: 11px; }
 .matomo-ov-cols .mov-grid line { stroke: var(--mov-grid); }
 .matomo-ov-cols .mov-hit { fill: transparent; }
+
+/* Inhalts-Browser */
+.matomo-ov-content-tools { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.matomo-ov-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.matomo-ov-chips .btn small { opacity: .75; margin-left: 2px; }
+.matomo-ov-content-search { display: flex; gap: 6px; }
+.matomo-ov-content-search input { width: 220px; }
+.matomo-ov-content-search select { width: auto; }
+.matomo-ov-content { width: 100%; font-size: 13px; }
+.matomo-ov-content th, .matomo-ov-content td { padding: 6px 8px; border-bottom: 1px solid var(--mov-grid); vertical-align: top; }
+.matomo-ov-content th { font-weight: 600; color: var(--mov-muted); font-size: 11px; text-transform: uppercase; letter-spacing: .04em; }
+.matomo-ov-content .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.matomo-ov-content .matomo-ov-bar-track { display: block; height: 4px; margin-top: 4px; max-width: 360px; }
+.matomo-ov-content .matomo-ov-label { font-weight: 500; vertical-align: 1px; }
+.matomo-ov-content-actions { white-space: nowrap; }
+.matomo-ov-content-foot { margin: 8px 0 0; font-size: 12px; }

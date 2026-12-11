@@ -96,7 +96,7 @@ Under **Matomo → Domains**:
 ### 4. **Statistiken ansehen**
 - **Matomo → Übersicht**: Kennzahlen (Besuche, eindeutige Besucher, Seitenaufrufe, Absprungrate, Ø Besuchsdauer, Aktionen je Besuch, Conversions, Konversionsrate) jeweils mit Vergleich zur Vorperiode, Verlaufsdiagramm (stündlich, täglich oder monatlich, auch als Tabelle), Top-Seiten, Herkunft, Geräte, Länder und eine Tabelle je Domain
 - **Besuche nach Zeit**: Säulen nach Tageszeit und Wochentag
-- **Filter** nach Domain und Zeitraum (heute, gestern, diese Woche, 7 Tage, 30 Tage, Monat, Jahr); die Auswahl bleibt im Browser gespeichert. Eindeutige Besucher liefert Matomo nur für Kalenderperioden (Tag, Woche, Monat), nicht für „letzte 7/30 Tage“
+- **Filter** nach Domain und Zeitraum (heute, gestern, diese Woche, 7, 30 oder 90 Tage, dieser Monat, letzter Monat, Jahr); die Auswahl bleibt im Browser gespeichert. Eindeutige Besucher liefert Matomo nur für Kalenderperioden (Tag, Woche, Monat), nicht für „letzte 7/30 Tage“
 - **Weitere Websites**: Standardmäßig zeigt die Übersicht nur Matomo-Websites, die zu den YRewrite-Domains dieser Installation passen. Unter Konfiguration lassen sich weitere Websites aus demselben Matomo freischalten, etwa extern betreute Seiten
 - **Nicht blockierend und serverschonend**: Die Seite erscheint sofort, die Abschnitte laden nacheinander über `rex-api-call=matomo_stats` nach (immer nur ein Matomo-Request gleichzeitig). Antworten werden serverseitig 10 Minuten gecacht (abgeschlossene Zeiträume 6 Stunden), der Auto-Refresh läuft alle 15 Minuten nur bei sichtbarem Tab; „Aktualisieren“ erzwingt neue Daten höchstens einmal pro Minute
 - **Matomo öffnen**: Mit persönlichem Zugang landet der Benutzer direkt in Matomo, ohne Login
@@ -117,6 +117,23 @@ Under **Matomo → Domains**:
 - **Erweiterte Statistiken**: Top 5 Websites mit heutigen Besucherzahlen in Tabellenform
 - **Größeres Format**: 2-spaltig für mehr Informationen
 - **YRewrite-Integration**: Automatische Filterung auf YRewrite-Domains
+
+## 📈 Auswertung: Kennzahlen, Inhalts-Browser, PDF-Bericht
+
+![Einstellungsseite „Auswertung“](docs/evaluation-settings.png)
+
+Unter **Matomo → Auswertung** (nur Admins) wird festgelegt, was die Übersicht zeigt:
+
+- **Kennzahlen**: Auswahl aus 20 Matomo-Kennzahlen (Besuche, Seitenaufrufe, Downloads, Suchen, Absprungrate, wiederkehrende Besuche, Anteile nach Herkunft …) als Standard und je Website. Zusätzliche Matomo-Abfragen nur, wenn eine gewählte Kennzahl sie braucht.
+- **Abschnitte**: Inhalts-Browser, Website-Suche, Downloads, ausgehende Links.
+- **Labels** für Inhalts-Browser und PDF-Bericht:
+  - URL-Profile des URL-AddOns erhalten ein Label (z. B. „News“, „Veranstaltung“); Vorschläge kommen aus den Profil-Artikeln.
+  - Regeln auf Feldern des Datensatzes setzen ein eigenes Label, z. B. `news_type` enthält `6, 21` → „Veranstaltungsbericht“. Felder mit mehreren Werten (Komma, Pipe, Semikolon) werden erkannt; die erste passende Regel gilt.
+  - Adressmuster für alles andere: `/pfad/` (Anfang), `*text*` (enthält), `~regex~`.
+  - Ein Label für normale REDAXO-Artikel (über YRewrite).
+- **PDF-Bericht** (mit dem AddOn pdfout): „PDF-Bericht“ in der Übersicht erstellt einen Bericht für die gewählte Website und den Zeitraum. Titel und Fußzeile sind einstellbar.
+
+Der Inhalts-Browser berücksichtigt die 2.000 meistaufgerufenen Adressen je Website und Zeitraum. Mehrere Adressen desselben Datensatzes (alte `?id=`-Adressen, Tracking-Parameter) werden zusammengefasst.
 
 ## 🔐 API-Token
 

@@ -126,3 +126,62 @@
     });
   });
 })();
+
+/* Einstellungen „Auswertung“: Feldauswahl je Profil, Vorschläge übernehmen */
+(function () {
+  'use strict';
+
+  function sync(row) {
+    var profile = row.querySelector('[data-matomo-rule-profile]');
+    var field = row.querySelector('[data-matomo-rule-field]');
+    if (!profile || !field) {
+      return;
+    }
+    field.querySelectorAll('optgroup').forEach(function (g) {
+      var show = g.getAttribute('data-profile') === profile.value;
+      g.hidden = !show;
+      g.disabled = !show;
+    });
+    // gleiches Feld im neu gewählten Profil übernehmen, sonst leeren
+    var opt = field.options[field.selectedIndex];
+    if (opt && opt.parentNode.tagName === 'OPTGROUP' && opt.parentNode.disabled) {
+      var same = [].filter.call(field.options, function (o) {
+        return o.value === opt.value && !o.parentNode.disabled;
+      })[0];
+      if (same) {
+        same.selected = true;
+      } else {
+        field.selectedIndex = 0;
+      }
+    }
+  }
+
+  function init() {
+    document.querySelectorAll('.matomo-ev-rules tbody tr').forEach(sync);
+  }
+
+  document.addEventListener('change', function (e) {
+    if (e.target.matches && e.target.matches('[data-matomo-rule-profile]')) {
+      sync(e.target.closest('tr'));
+    }
+  });
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest || !e.target.closest('[data-matomo-apply-suggestions]')) {
+      return;
+    }
+    document.querySelectorAll('[data-matomo-suggest]').forEach(function (input) {
+      if (!input.value) {
+        input.value = input.getAttribute('data-matomo-suggest');
+      }
+    });
+  });
+
+  if (window.jQuery) {
+    jQuery(document).on('rex:ready', init);
+  }
+  if (document.readyState !== 'loading') {
+    init();
+  } else {
+    document.addEventListener('DOMContentLoaded', init);
+  }
+})();
