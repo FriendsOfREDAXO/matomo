@@ -211,6 +211,42 @@ class Tracker
     }
 
     /**
+     * User-Agent-Kennungen von KI-Assistenten, die Seiten live während eines Chats abrufen.
+     * Entspricht der Liste in Matomos Plugin BotTracking (plugins/BotTracking/BotDetector.php).
+     * Trainings-Crawler (GPTBot, ClaudeBot …) gehören bewusst nicht dazu.
+     */
+    public const AI_ASSISTANT_PATTERNS = [
+        'ChatGPT-User',
+        'MistralAI-User',
+        'Gemini-Deep-Research',
+        'Claude-User',
+        'Perplexity-User',
+        'Google-GeminiNotebook',
+        'Google-NotebookLM',
+    ];
+
+    /**
+     * Prüft, ob der aktuelle Request von einem KI-Assistenten stammt (ChatGPT-User, Claude-User …).
+     */
+    public function isAiAssistant(): bool
+    {
+        return self::isAiAssistantUserAgent($this->userAgent);
+    }
+
+    public static function isAiAssistantUserAgent(string $userAgent): bool
+    {
+        if ('' === $userAgent) {
+            return false;
+        }
+        foreach (self::AI_ASSISTANT_PATTERNS as $pattern) {
+            if (false !== stripos($userAgent, $pattern)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
      * Checks whether the current request originates from a known bot/crawler.
      * Uses a conservative list of common bot identifiers in the User-Agent string.
      */
@@ -488,6 +524,41 @@ class Tracker
     }
 
     /**
+     * Meldet den Abruf eines KI-Assistenten an Matomos Bericht „KI-Assistenten“ (Core-Plugin BotTracking in Matomo 5).
+     * recMode=1 sorgt dafür, dass Matomo den Request nur als Bot-Anfrage verarbeitet und keinen Besuch anlegt.
+     *
+     * @param string|null $url Abgerufene URL (Standard: aktuelle URL)
+     * @param int|null $httpStatus HTTP-Statuscode der Antwort
+     * @param int|null $responseBytes Größe der Antwort in Bytes
+     * @param int|null $serverTimeMs Antwortzeit des Servers in Millisekunden
+     */
+    public function trackAiAssistantRequest(?string $url = null, ?int $httpStatus = null, ?int $responseBytes = null, ?int $serverTimeMs = null): bool
+    {
+        if ($url === null) {
+            $url = (rex_request::isHttps() ? 'https' : 'http') . '://' .
+                rex_request::server('HTTP_HOST', 'string', '') .
+                rex_request::server('REQUEST_URI', 'string', '');
+        }
+
+        $params = [
+            'recMode' => 1,
+            'url' => $url,
+            'source' => 'redaxo',
+        ];
+        if (null !== $httpStatus) {
+            $params['http_status'] = $httpStatus;
+        }
+        if (null !== $responseBytes) {
+            $params['bw_bytes'] = $responseBytes;
+        }
+        if (null !== $serverTimeMs) {
+            $params['pf_srv'] = $serverTimeMs;
+        }
+
+        return $this->sendRequest($params);
+    }
+
+    /**
      * Tracks a goal conversion.
      * 
      * @param int $goalId
@@ -703,7 +774,8 @@ class Tracker
         $port = $parts['port'] ?? ($scheme === 'https' ? 443 : 80);
         
         // Prepare payload
-        $content = http_build_query($finalParams);
+        // Trenner fest vorgeben: Auf Servern mit arg_separator.output = '&amp;' kämen sonst nur die ersten Parameter an
+        $content = http_build_query($finalParams, '', '&');
         $ua = ($this->userAgent !== '') ? $this->userAgent : 'Matomo-Tracker';
         
         $request  = "POST " . ($this->proxyHost ? $url : $path) . " HTTP/1.1\r\n";
