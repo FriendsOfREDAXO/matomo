@@ -40,6 +40,7 @@ if (rex_post('save_config', 'boolean')) {
         rex_config::set('matomo', 'proxy_enabled', rex_post('proxy_enabled', 'boolean', false));
         rex_config::set('matomo', 'server_side_tracking', rex_post('server_side_tracking', 'boolean', false));
         rex_config::set('matomo', 'server_side_site_id', max(0, rex_post('server_side_site_id', 'int', 0)));
+        rex_config::set('matomo', 'ai_assistant_tracking', rex_post('ai_assistant_tracking', 'boolean', false));
         rex_config::set('matomo', 'event_tracking_js', rex_post('event_tracking_js', 'boolean', false));
         rex_config::set('matomo', 'respect_dnt', rex_post('respect_dnt', 'boolean', false));
         rex_config::set('matomo', 'cookie_lifetime', $cookieLifetime);
@@ -71,6 +72,7 @@ $show_top_pages = (bool) rex_config::get('matomo', 'show_top_pages', false);
 $proxy_enabled = (bool) rex_config::get('matomo', 'proxy_enabled', false);
 $server_side_tracking = (bool) rex_config::get('matomo', 'server_side_tracking', false);
 $server_side_site_id = (int) rex_config::get('matomo', 'server_side_site_id', 0);
+$ai_assistant_tracking = (bool) rex_config::get('matomo', 'ai_assistant_tracking', false);
 $event_tracking_js = (bool) rex_config::get('matomo', 'event_tracking_js', false);
 $respect_dnt = (bool) rex_config::get('matomo', 'respect_dnt', false);
 $cookie_lifetime = (int) rex_config::get('matomo', 'cookie_lifetime', 2592000);
@@ -187,6 +189,13 @@ if ($matomo_url !== '' && $admin_token !== '') {
                         <label for="server_side_site_id"><?= $addon->i18n('matomo_server_side_site_id') ?></label>
                         <input type="number" id="server_side_site_id" name="server_side_site_id" class="form-control" min="0" value="<?= (int) $server_side_site_id ?>">
                         <p class="help-block"><?= $addon->i18n('matomo_server_side_site_id_help') ?></p>
+                    </div>
+                    <div class="checkbox">
+                        <label>
+                            <input type="checkbox" name="ai_assistant_tracking" value="1" <?= $ai_assistant_tracking ? 'checked' : '' ?>>
+                            <?= $addon->i18n('matomo_ai_assistant_tracking') ?>
+                        </label>
+                        <p class="help-block"><?= $addon->i18n('matomo_ai_assistant_tracking_help') ?></p>
                     </div>
                     <div class="checkbox">
                         <label>

@@ -73,6 +73,36 @@ if (!rex::isBackend() && (bool) rex_config::get('matomo', 'server_side_tracking'
     });
 }
 
+// ── KI-Assistenten (ChatGPT-User, Claude-User …) an Matomo melden ────────
+// Diese Assistenten führen kein JavaScript aus und fehlen deshalb im normalen Tracking.
+// Nur bei passendem User-Agent wird RESPONSE_SHUTDOWN registriert, die Meldung läuft nach dem Ausliefern.
+if (!rex::isBackend()
+    && (bool) rex_config::get('matomo', 'ai_assistant_tracking', false)
+    && Tracker::isAiAssistantUserAgent(rex_request::server('HTTP_USER_AGENT', 'string', ''))
+) {
+    rex_extension::register('RESPONSE_SHUTDOWN', static function (rex_extension_point $ep): void {
+        $siteId = (int) rex_config::get('matomo', 'server_side_site_id', 0);
+        if ($siteId === 0) {
+            return;
+        }
+
+        $tracker = Tracker::factory($siteId);
+        if ($tracker === null) {
+            return;
+        }
+
+        $start = (float) rex_request::server('REQUEST_TIME_FLOAT', 'float', microtime(true));
+        $status = http_response_code();
+
+        $tracker->trackAiAssistantRequest(
+            null,
+            is_int($status) ? $status : null,
+            strlen((string) $ep->getSubject()),
+            max(0, (int) round((microtime(true) - $start) * 1000)),
+        );
+    });
+}
+
 // Browser-Event-Tracking-Script wird bewusst NICHT automatisch injiziert.
 // Einbindung erfolgt manuell durch den Integrator (Template/Consent-Manager).
 

@@ -2,6 +2,10 @@
 
 Alle Änderungen am Matomo-AddOn für REDAXO. Die Versionen sind absteigend sortiert.
 
+## Unveröffentlicht
+- **KI-Assistenten an Matomo melden**: Neue Option unter Konfiguration. Abrufe von ChatGPT-User, Claude-User, Perplexity-User & Co. führen kein JavaScript aus und fehlten bisher im Tracking. REDAXO meldet sie jetzt serverseitig an Matomos Bericht „KI-Assistenten“ (Core-Plugin BotTracking) mit URL, HTTP-Status, Antwortgröße und Antwortzeit. Neue Methoden `Tracker::isAiAssistant()` und `Tracker::trackAiAssistantRequest()`
+- **Fix server-seitiges Tracking**: Auf Servern mit `arg_separator.output = &amp;` kam bei Matomo nur der erste Parameter an (`idsite`), alle server-seitigen Seitenaufrufe und Events gingen verloren. Der Trenner ist jetzt fest `&`
+
 ## 2.17.0 – 2026-12-09
 - **Neue Einstellungsseite „Auswertung“** (nur Admins): legt fest, was die Übersicht zeigt – für alle AddOn-Nutzer konfigurierbar, ohne Code
 - **Kennzahlen wählbar, auch je Website**: 20 Kennzahlen aus Matomo (Besuche, Seitenaufrufe, Downloads, Suchen, Absprungrate, wiederkehrende Besuche, Anteile nach Herkunft u. a.), als Standard und je Website. „Alle Websites“ führt die Auswahl zusammen. Zusatzdaten werden nur abgefragt, wenn eine gewählte Kennzahl sie braucht

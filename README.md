@@ -314,6 +314,26 @@ Under **Matomo → Configuration**:
 - YCom users as User ID (when YCom is installed)
 - Bots are automatically filtered out
 
+### AI assistants (ChatGPT, Claude, Perplexity …)
+
+AI assistants fetch pages live during a chat, for example when someone asks ChatGPT about a topic and the assistant reads the website. They do not execute JavaScript, so regular tracking never sees them, and server-side tracking filters them out as bots. Matomo analyses these requests in its **AI Assistants** report (core plugin BotTracking), but needs a server-side report for it.
+
+Enable it under **Matomo → Configuration → "Report AI assistant requests to Matomo"**. The option uses the **Matomo site ID** of server-side tracking; page tracking itself does not need to be enabled.
+
+- Detected: `ChatGPT-User`, `Claude-User`, `Perplexity-User`, `MistralAI-User`, `Gemini-Deep-Research` and `Google-NotebookLM` (same list as Matomo). Training crawlers such as GPTBot or ClaudeBot are not included.
+- Reported: URL, HTTP status, response size and server time (`recMode=1`, Matomo does not create a visit).
+- Nothing is registered unless the user agent matches; the report is sent after the page has been delivered. Regular visitors are not affected.
+- Only pages delivered by REDAXO are covered, not files served directly from `/media/` by the web server.
+
+Manually, e.g. for custom endpoints:
+
+```php
+$tracker = \FriendsOfRedaxo\Matomo\Tracker::factory($siteId);
+if ($tracker?->isAiAssistant()) {
+    $tracker->trackAiAssistantRequest(null, 200);
+}
+```
+
 ### Browser Event Tracking (`matomo-events.js`)
 
 In addition to server-side page tracking, a lightweight JS script can be enabled that detects browser-only events and reports them via the REDAXO server to Matomo:
