@@ -1,22 +1,660 @@
-matomo_Matomo = Matomo webbstatistik
+matomo_title = Matomo
+matomo_overview = Översikt
+matomo_dashboard = Dashboard
+matomo_config = Konfiguration
+matomo_domains = Domäner
 matomo_help = Hjälp
-matomo_url = Matomo URL med avslutlande /
+
+# Statusmeddelanden
+matomo_config_saved = Konfigurationen har sparats!
+matomo_download_success = Matomo har laddats ner och konfigurerats!
+matomo_download_failed = Nedladdningen misslyckades: {0}
+matomo_delete_confirm_message = Vill du verkligen ta bort domänen "{0}" (ID: {1}) från Matomo?
+matomo_delete_confirm_warning = VARNING: Den här åtgärden kan inte ångras!
+matomo_delete_confirm_data_loss = All statistik och alla data för den här domänen går förlorade.
+
+# Info-Center-widget
+matomo_widget_title = Matomo
+matomo_widget_not_configured = Matomo är inte konfigurerat
+matomo_widget_configure_help = Konfigurera först anslutningen till Matomo.
+matomo_configure = Konfigurera
+matomo_widget_no_sites = Inga webbplatser
+matomo_widget_add_sites_help = Lägg till webbplatser för analys.
+matomo_add_domain = Lägg till domän
+matomo_sites = Webbplatser
+matomo_full_stats = Fullständig statistik
+matomo_manage_domains = Hantera domäner
+matomo_widget_error = Anslutningsfel
+matomo_check_settings = Kontrollera inställningarna
+matomo_site = Webbplats
+matomo_visitors_today = Besökare i dag
+matomo_fill_all_fields = Fyll i alla fält!
+matomo_domain_added = Domänen '{0}' har lagts till (sid-ID: {1})
+matomo_domain_add_failed = Domänen kunde inte skapas
+matomo_domain_add_error = Fel när domänen skulle läggas till: {0}
+matomo_superuser_required = Den konfigurerade Matomo API-token har inte superuser-åtkomst. För att skapa eller ta bort domäner krävs en token från ett Matomo-superuserkonto.
+matomo_sites_load_error = Fel när domänerna skulle laddas: {0}
+matomo_not_configured = Matomo är inte fullständigt konfigurerat. Gå till <a href="{0}">Inställningar</a> och konfigurera Matomo först.
+
+# Formulär och etiketter
+matomo_url = Matomo URL
+matomo_url_help = Fullständig URL till Matomo-installationen (t.ex. https://your-domain.com/matomo)
+matomo_path = Matomo-sökväg
+matomo_path_help = Sökväg relativt till webbroten (t.ex. "matomo" för /path/to/webroot/matomo/)
+matomo_admin_token = Admin API-token
+matomo_admin_token_help = API-token för administrativa funktioner (skapa och ta bort webbplatser)
+matomo_api_timeout = API-timeout
+matomo_api_timeout_help = Timeout för API-anrop i sekunder
+matomo_verify_ssl = Verifiera SSL-certifikat
+matomo_verify_ssl_help = Aktiverar verifiering av SSL-certifikat (rekommenderas). Inaktivera endast för självsignerade certifikat eller lokala testinstallationer.
+
+# Proxyinställningar
+matomo_proxy_enabled = Aktivera JavaScript-proxy
+matomo_proxy_enabled_help = Laddar matomo.js via REDAXO för att kringgå annonsblockerare. Rekommenderas för mer exakt spårning.
+matomo_show_top_pages = Visa topp 5 sidor
+matomo_show_top_pages_help = Visar de 5 mest besökta sidorna under aktuell vecka i översikten.
+
+# Serverbaserad spårning
+matomo_server_side_tracking = Serverbaserad spårning (ingen JS, inga cookies)
+matomo_server_side_tracking_enable = Aktivera serverbaserad spårning
+matomo_server_side_tracking_help = REDAXO skickar vid varje sidladdning i frontend ett direkt anrop till Matomo Tracking API – utan JavaScript och utan cookies. Botar filtreras bort automatiskt. Kräver en giltig admin-token för vidarebefordran av IP-adressen.
+matomo_server_side_site_id = Matomo sid-ID
+matomo_server_side_site_id_help = Det Matomo-sid-ID som sidvisningarna ska registreras under (finns i Matomo under Administration → Webbplatser).
+matomo_ai_assistant_tracking = Rapportera förfrågningar från AI-assistenter till Matomo
+matomo_ai_assistant_tracking_help = AI-assistenter som ChatGPT, Claude eller Perplexity hämtar sidor live under en chatt och kör inget JavaScript. REDAXO rapporterar dessa förfrågningar serverbaserat till Matomos rapport "AI Assistants" (kärnpluginet BotTracking i aktuella Matomo 5-versioner). Vanliga besökare påverkas inte. Använder sid-ID:t ovan och fungerar även utan serverbaserad spårning.
+matomo_event_tracking_js = Aktivera händelsespårning i webbläsaren (matomo-events.js)
+matomo_event_tracking_js_help = Bäddar in ett lättviktigt skript som automatiskt registrerar nedladdningar, utgående länkar och formulärinskick och rapporterar dem till Matomo via REDAXO-servern. Inget Matomo-JavaScript krävs. I PHP-kod finns dessutom klassen MatomoTrack för manuella händelser.
+matomo_auto_tracking = Automatisk spårning
+matomo_auto_tracking_help = Bädda in spårningskoden automatiskt i mallar
+matomo_tracking_position = Spårningskodens position
+matomo_tracking_position_help = Spårningskodens position i HTML
+matomo_anonymize_ip = Anonymisera IP-adresser
+matomo_anonymize_ip_help = Uppfyller kraven i GDPR – tar bort de sista byten i IP-adresser
+matomo_cookie_consent = Cookie-samtycke
+matomo_cookie_consent_help = Aktivera spårning först efter cookie-samtycke
+matomo_privacy_text = Integritetstext
+matomo_privacy_text_help = Text för integritetsinformation (blir tillgänglig i mallar)
+
+# Nedladdning
+matomo_download_title = Ladda ner och installera Matomo
+matomo_download_description = Ladda ner Matomo automatiskt och konfigurera det i ett steg.
+matomo_installation_path = Installationssökväg (relativt till webbroten)
+matomo_installation_path_placeholder = matomo
+matomo_installation_path_help = Mappen skapas automatiskt om den inte finns
+matomo_installation_url = Matomo URL
+matomo_installation_url_help = Fullständig URL där Matomo ska vara åtkomligt
+matomo_download_button = Ladda ner och konfigurera Matomo
+
+# Konfiguration
+matomo_config_title = Matomo-konfiguration
+matomo_installation_section = Matomo-installation
+matomo_api_settings_section = API-inställningar
+matomo_advanced_options_section = Avancerade alternativ
+matomo_privacy_section = Integritetsinställningar
+matomo_manual_config_title = Manuell konfiguration
+
+# Status
+matomo_status_title = Matomo-status
+matomo_installation_status = Installation
+matomo_api_status = API-status
+matomo_error_status = Fel
+matomo_path_label = Sökväg
+matomo_url_label = URL
+matomo_open_matomo = Öppna Matomo
+matomo_connected = Ansluten
+matomo_found = Hittades
+matomo_not_found = Hittades inte
+matomo_not_tested = Inte testad
+matomo_sites_count = {0} webbplatser
+
+# Domäner
+matomo_domains_title = Domäner
+matomo_add_domain_title = Lägg till ny domän
+matomo_domain_name = Domännamn
+matomo_domain_name_help = Beskrivande namn för den här webbplatsen
+matomo_domain_url = Domän-URL
+matomo_domain_url_help = Fullständig URL med http:// eller https://
+matomo_add_domain_button = Lägg till domän
+matomo_existing_domains_title = Befintliga domäner ({0})
+matomo_no_domains = Inga domäner har konfigurerats än.
+matomo_domain_id = ID
+matomo_domain_name_col = Namn
+matomo_domain_url_col = URL
+matomo_domain_created = Skapad
+matomo_tracking_code = Spårningskod
+matomo_show_tracking_code = Visa kod
+matomo_copy_tracking_code = Kopiera kod
+# Konfigurationssida – API-inställningar
+matomo_api_section = API-inställningar
+matomo_timeout_10s = 10 sekunder
+matomo_timeout_30s = 30 sekunder
+matomo_timeout_60s = 60 sekunder
+matomo_timeout_120s = 120 sekunder
+
+# Konfigurationssida – spårningsalternativ
+matomo_tracking_options = Spårningsalternativ
+matomo_anonymize_ip_option = Anonymisera IP-adresser innan de sparas
+matomo_cookieless = Spårning utan cookies
+matomo_cookieless_option = Aktivera spårning utan cookies
+matomo_cookieless_help = Använder fingeravtryck i stället för cookies för att känna igen besökare
+matomo_respect_dnt = Respektera Do Not Track
+matomo_respect_dnt_option = Respektera webbläsarens Do Not Track-header
+matomo_respect_dnt_help = Inaktiverar spårning när webbläsaren skickar DNT-headern
+matomo_cookie_lifetime = Cookiens livslängd
+matomo_cookie_lifetime_help = Hur länge spårningscookies sparas
+matomo_cookie_30min = 30 minuter
+matomo_cookie_1hour = 1 timme
+matomo_cookie_1day = 1 dag
+matomo_cookie_1week = 1 vecka
+matomo_cookie_1month = 1 månad
+matomo_cookie_1year = 1 år
+
+# Domänsida
+matomo_domain_name_placeholder = Min webbplats
+matomo_domain_url_placeholder = https://my-domain.com
+matomo_existing_domains = Befintliga domäner ({0})
+matomo_no_domains_yet = Inga domäner har konfigurerats än.
+matomo_table_id = ID
+matomo_table_name = Namn
+matomo_table_url = URL
+matomo_table_created = Skapad
+matomo_table_tracking = Spårningskod
+matomo_show_code = Visa kod
+matomo_status_url = Matomo URL
+matomo_status_api = API-status
+matomo_status_connected = Ansluten
+matomo_status_domains = Domäner
+matomo_tracking_code_title = Spårningskod
+matomo_tracking_site_id = Sid-ID
+matomo_copy_code = Kopiera kod
+matomo_close = Stäng
+matomo_curl_not_available = cURL är inte tillgängligt på den här servern. AddOn:et använder en effektiv reservlösning (stream socket client) för spårningsanrop.
+matomo_tracking_code_not_found = Spårningskoden kunde inte laddas.
+matomo_tracking_code_label = Spårningskod för din webbplats
+matomo_tracking_note = Obs
+matomo_tracking_privacy_note = Skriv bara ut koden efter samtycke, enklast via Consent Manager eller Consent Kit (sidan ”Setup”).
+
+# Integritet och samtycke (domänsida)
+matomo_consent_title = Integritet och samtycke
+matomo_consent_recommendation = För integritetsvänlig spårning rekommenderar vi ett samtyckesverktyg:
+matomo_consent_manager_desc = hanterar samtycken, beprövat och väl spritt
+matomo_consent_kit_desc = lättviktig samtyckeshantering med varianter per domän
+matomo_consent_auto_info = När ett av dem är installerat skapar Matomo-AddOn:et tjänsten där, inklusive spårningskod och cookieuppgifter (sidan ”Setup”, steget samtyckesverktyg).
+matomo_consent_active_info = Matomo är inbäddat via samtyckesverktyget. Registrering och sid-ID finns på sidan ”Setup”, steget samtyckesverktyg.
+matomo_consent_ready_info = Matomo kan bäddas in via samtyckesverktyget. Registrering och sid-ID finns på sidan ”Setup”, steget samtyckesverktyg.
+matomo_consent_setup_link = Till Setup
+
+
+# Konfigurationssida – dashboardinställningar
+matomo_dashboard_section = Dashboardinställningar
+matomo_dashboard_site = Standarddomän för dashboard
+matomo_dashboard_site_help = Välj domän för huvuddashboarden
+matomo_dashboard_all_sites = Alla webbplatser (översikt)
+
+# Översiktssida
+matomo_overview_title = Statistiköversikt
+matomo_overview_summary = Total statistik för alla domäner
+matomo_overview_today = I dag
+matomo_overview_week = Den här veckan
+matomo_overview_by_domain = Statistik per domän
+matomo_overview_load_error = Fel när statistiken skulle laddas: {0}
+matomo_visits = Besök
+matomo_actions = Sidvisningar
+matomo_users = Användare
+matomo_visits_short = B
+matomo_users_short = A
+matomo_actions_short = S
+matomo_goto_dashboard = Öppna dashboard
+matomo_daily_stats = Daglig statistik
+matomo_weekly_stats = Veckostatistik
+matomo_open_dashboard = Öppna dashboard
+matomo_week_view = Veckovy
+matomo_last_update = Senast uppdaterad
+
+# Dashboardsida
+matomo_dashboard_load_error = Fel när dashboarden skulle laddas: {0}
+matomo_dashboard_all_info = Läget alla webbplatser
+matomo_dashboard_all_description = För en översikt över alla domäner, använd översiktssidan eller konfigurera en specifik domän för dashboarden.
+matomo_goto_overview = Till statistiköversikten
+matomo_dashboard_configure = Konfigurera dashboard
+
+# Hjälpavsnitt
+matomo_help_first_steps = Första stegen
+
+# JavaScript
+matomo_copied = Kopierat
+matomo_close_tracking_code = Stäng
+matomo_current_site_id = Sid-ID
+
+# Hjälp
+matomo_help_first_steps_title = Första stegen
+matomo_help_api_token_title = Hitta API-token
+matomo_help_api_token_path = I Matomo under:<br><code>Administration → Platform → API → User Authentication</code>
+matomo_help_after_download_title = Efter nedladdningen
+
+# Alternativ
+matomo_position_head = I &lt;head&gt;-sektionen
+matomo_position_body_start = I början av &lt;body&gt;
+matomo_position_body_end = I slutet av &lt;body&gt;
+
+# Knappar
+matomo_save = Spara
+matomo_cancel = Avbryt
+matomo_yes = Ja
+matomo_no = Nej
+
+# Äldre stöd
+matomo_Matomo = Matomo webbstatistik
 matomo_id = Sid-ID
 matomo_token = API-token
-matomo_user = Användernamn
+matomo_user = Användarnamn
 matomo_password = Lösenord
-matomo_dashboard = Matomo Dashboard
-matomo_settings = Matomo inställningar
 matomo_link = Öppna Matomo
 matomo_settings_info = Matomo-tillägget har inte konfigurerats än.
 matomo_notfound = Matomo hittades inte
-matomo_trackingcode_headline = Tracking-Code
-matomo_trackingcode = För mer specifika konfigurationer, generera koden i matomo själv.
-matomo_track_setup = Tracking-optioner
-matomo_track_mergeSubdomains = Merge subdomains
-matomo_track_groupPageTitlesByDomain = Gruppera efter domän
-matomo_track_DonotTrack = ccept client DoNotTrack setting
-matomo_track_disableCookies = Deaktivera cookies
+matomo_trackingcode_headline = Spårningskod
+matomo_trackingcode = För mer specifika konfigurationer, generera koden själv i Matomo.
+matomo_track_setup = Spårningsalternativ
+matomo_track_mergeSubdomains = Slå ihop underdomäner
+matomo_track_groupPageTitlesByDomain = Gruppera sidtitlar efter domän
+matomo_track_DonotTrack = Respektera klientens DoNotTrack-inställning
+matomo_track_disableCookies = Inaktivera cookies
 matomo_track_mergeAliasUrls = Dölj klick på aliasdomäner
-matomo_title = Matomo-statistik
-matomo_superuser_required = Den konfigurerade Matomo API-token har inte superuser-åtkomst. För att skapa eller ta bort domäner krävs en token från ett Matomo-superuserkonto.
+
+# YRewrite-integration
+matomo_yrewrite_import_title = Importera YRewrite-domäner
+matomo_yrewrite_import_description = Välj de YRewrite-domäner som ska importeras till Matomo. Befintliga domäner hoppas över.
+matomo_yrewrite_import_button = Importera valda domäner
+matomo_yrewrite_not_available = YRewrite-AddOn:et är inte tillgängligt.
+matomo_yrewrite_domains_available = tillgängliga
+matomo_yrewrite_already_exists = finns redan
+matomo_conversions = Konverteringar
+matomo_goals = Mål
+matomo_avg_duration = Genomsn. varaktighet
+matomo_bounce_rate = Avvisningsfrekvens
+matomo_actions_per_visit = Åtgärder/besök
+matomo_conversion_rate = Konverteringsgrad
+matomo_max_actions = Max åtgärder/besök
+matomo_highest_engagement = Högst engagemang
+
+
+# Meddelanden för import/borttagning av domäner
+matomo_domain_import_success = {0} domän(er) har importerats
+matomo_domain_import_skipped = {0} domän(er) hoppades över (finns redan)
+matomo_domain_import_error = Fel vid import av {0}
+matomo_domain_import_error_details = Fel vid import av {0}: {1}
+matomo_domain_import_general_error = Importfel: {0}
+matomo_domain_delete_success = Domänen "{0}" (ID: {1}) har tagits bort från Matomo.
+matomo_domain_delete_error = Fel när domänen "{0}" skulle tas bort.
+matomo_domain_delete_error_details = Fel när domänen skulle tas bort: {0}
+matomo_domain_delete_invalid_id = Ogiltigt domän-ID.
+matomo_domain_delete_button = Ta bort
+matomo_domain_actions = Åtgärder
+
+# JavaScript-bekräftelser
+matomo_delete_confirm_title = Ta bort domän
+
+# Översiktssida – nya i18n-nycklar
+matomo_domain = Domän
+matomo_today = I dag
+matomo_this_week = Den här veckan
+matomo_avg_actions_per_visit = Genomsn. åtgärder/besök
+matomo_active_domains_today = Aktiva domäner i dag
+matomo_trend_7_days = Trend (7 dagar)
+matomo_monitored_domains = Övervakade domäner
+matomo_top_5_pages_this_week = Topp 5 sidor den här veckan
+matomo_most_visited_pages = mest besökta sidor
+matomo_no_data_available = Inga data tillgängliga
+matomo_no_page_views_recorded = Inga sidvisningar har registrerats den här veckan än
+matomo_rank = Placering
+matomo_page = Sida
+matomo_avg_time = Genomsn. tid
+matomo_domain_statistics = Domänstatistik
+matomo_filtered_permissions = filtrerat efter dina behörigheter
+matomo_no_domains_available = Inga domäner tillgängliga
+matomo_no_domains_configured = Inga domäner har konfigurerats i Matomo än
+matomo_no_domain_permissions = Du har ingen behörighet till domänstatistik eller inga domäner har tilldelats dig
+matomo_actions_today = Åtgärder i dag
+matomo_actions_this_week = Åtgärder den här veckan
+matomo_open = Öppna
+matomo_analytics_overview = Analysöversikt
+matomo_problem = Problem
+matomo_solution = Lösning
+
+# Socket-inställningar
+matomo_socket_timeout = Socket-timeout
+matomo_socket_timeout_help = Maximal tid för att upprätta anslutningen vid spårning (i sekunder). Standard: 1
+
+# Setup (2.5)
+matomo_settings = Setup
+matomo_config_intro = Anslutning, token, samtyckesverktyg och personlig åtkomst hanteras under <a href="{0}">Setup</a>. Den här sidan innehåller alternativen för spårning och integritet.
+matomo_setup_step_install = Tillhandahåll Matomo
+matomo_setup_step_connection = Anslut till Matomo
+matomo_setup_step_sites = Webbplatser
+matomo_setup_step_consent = Samtyckesverktyg
+matomo_setup_step_access = Personlig åtkomst
+matomo_setup_install_intro = Matomo laddas ner till en mapp under webbroten. Öppna sedan Matomo och slutför installationsguiden (databas, superuser, första webbplatsen).
+matomo_setup_external_hint = Har du redan en Matomo-installation (även på en annan server)? Hoppa över det här steget och ange bara dess URL i steg 2.
+matomo_setup_installed_local = Matomo finns i <code>{0}</code>.
+matomo_setup_installed_external = Extern Matomo-installation på <code>{0}</code>.
+matomo_setup_wizard_pending = Matomo är nedladdat men ännu inte installerat (ingen config/config.ini.php).
+matomo_setup_open_wizard = Öppna installationsguiden
+matomo_setup_invalid_path = Ogiltig sökväg.
+matomo_setup_invalid_url = Ange en giltig Matomo-URL.
+matomo_setup_test = Testa
+matomo_setup_path_help = Endast för lokala installationer: mapp relativt till webbroten. Lämna tomt för en extern Matomo.
+matomo_setup_token_headline = API-token
+matomo_setup_token_intro = Tillägget behöver en enda token från en Matomo-superuser. Enklast är att generera den här utifrån inloggning och lösenord; lösenordet sparas inte.
+matomo_setup_token_auto = Generera token automatiskt
+matomo_setup_login = Matomo-användarnamn
+matomo_setup_password = Matomo-lösenord
+matomo_setup_password_help = Skickas en gång till Matomo för att skapa token.
+matomo_setup_token_manual = Eller ange en befintlig token
+matomo_setup_token = Token (token_auth)
+matomo_setup_token_keep = Token är sparad – lämna tomt för att behålla den
+matomo_setup_token_manual_help = I Matomo under Administration → Personal → Security → Auth tokens.
+matomo_setup_token_created = Token för "{0}" har skapats och sparats.
+matomo_setup_token_failed = Token kunde inte skapas: {0}
+matomo_setup_save_connection = Spara anslutning
+matomo_setup_needs_connection = Konfigurera först anslutningen i steg 2.
+matomo_setup_needs_superuser = Den sparade token har inte superuser-åtkomst. Använd en token från en Matomo-superuser för det här steget.
+matomo_setup_needs_sites = Skapa först minst en webbplats i Matomo (steg 3).
+matomo_setup_sites_count = {0} webbplats(er) i Matomo.
+matomo_setup_manage_sites = Hantera webbplatser / importera YRewrite-domäner
+matomo_setup_websites = Webbplatser
+matomo_setup_superuser = Superuser-token
+matomo_setup_superuser_no = Nej
+matomo_setup_external = extern
+matomo_setup_consent_none = Inget samtyckesverktyg installerat (stöds: consent_kit, consent_manager). Spårningskoden kan kopieras under "Domäner".
+matomo_setup_consent_intro = Skapar Matomo som tjänst med spårningskod och cookieuppgifter i samtyckesverktyget. Den valda webbplatsen anger standard-sid-ID.
+matomo_setup_consent_registered_label = registrerad
+matomo_setup_consent_missing_label = inte registrerad
+matomo_setup_consent_register = Registrera
+matomo_setup_consent_update = Uppdatera
+matomo_setup_consent_registered = Matomo har registrerats i {0}.
+matomo_setup_consent_failed = Registreringen misslyckades: {0}
+matomo_setup_consent_help = Flera domäner: consent_kit får en variant per domän med matchande Matomo-webbplats, var och en med eget sid-ID. consent_manager känner bara till tjänster för alla domäner, så den sparade spårningskoden väljer sid-ID vid körning utifrån värdnamnet; den valda webbplatsen används som reserv. Texter som du redan har redigerat behålls.
+matomo_setup_access_intro = Varje REDAXO-användare får ett eget Matomo-konto med läsåtkomst till alla eller utvalda webbplatser, ett lösenord och en personlig token. "Öppna Matomo" loggar in användaren med detta – med automatisk inloggning (nedan) som en vanlig Matomo-session, annars via token.
+matomo_setup_access_redaxo_user = REDAXO-användare
+matomo_setup_access_matomo_user = Matomo-åtkomst
+matomo_setup_access_create = Skapa åtkomst
+matomo_setup_access_create_all = Skapa för alla ({0})
+matomo_setup_access_remove = Ta bort
+matomo_setup_access_remove_confirm = Vill du verkligen ta bort Matomo-användaren "{0}" och dess token?
+matomo_setup_access_created = Åtkomst för "{0}" har skapats (Matomo-användare "{1}").
+matomo_setup_access_removed = Åtkomsten har tagits bort.
+matomo_setup_access_failed = Åtkomsten kunde inte skapas: {0}
+matomo_setup_access_help = Matomo tillåter tokenåtkomst till gränssnittet endast med läsbehörighet. För administration i Matomo loggar du in som vanligt. Token sparas i REDAXO-konfigurationen.
+matomo_setup_access_hint = Skapa personlig åtkomst under Setup
+matomo_setup_help_1 = Ladda ner Matomo eller ange URL:en till en befintlig installation
+matomo_setup_help_2 = Slutför Matomo-guiden (databas, superuser, första webbplatsen)
+matomo_setup_help_3 = Spara anslutningen – låt token genereras utifrån inloggning och lösenord
+matomo_setup_help_4 = Kontrollera webbplatser eller importera YRewrite-domäner, registrera Matomo i samtyckesverktyget
+matomo_setup_help_5 = Skapa personlig åtkomst för redaktörer
+matomo_setup_help_config = Alternativ för spårning och integritet: <a href="{0}">Konfiguration</a>
+matomo_site_name_repaired = Webbplats {0}: namnet "{1}" var ett YRewrite-titelschema och har korrigerats till "{2}".
+
+# Återställning av admin och webbplatsbehörigheter (2.6)
+matomo_setup_reset_headline = Återställ adminlösenord och token
+matomo_setup_reset_intro = Har du tappat bort lösenordet till Matomo-superusern? Matomo API tillåter inte att lösenordet ändras utan det aktuella lösenordet. För lokala installationer återställer tillägget lösenordet direkt i Matomo-databasen, återkallar alla token för användaren och skapar en ny token.
+matomo_setup_reset_unavailable = Endast möjligt för lokala installationer med läsbar config/config.ini.php. För en extern Matomo, använd "Glömt lösenord" där och låt sedan token genereras på nytt här.
+matomo_setup_reset_login = Matomo-superuser
+matomo_setup_reset_password = Nytt lösenord (tomt = genereras)
+matomo_setup_reset_button = Återställ lösenord och token
+matomo_setup_reset_confirm = Vill du verkligen återställa lösenordet för Matomo-superusern? Alla befintliga token för användaren blir ogiltiga.
+matomo_setup_reset_done = Lösenordet för "{0}" har återställts och en ny token har sparats. Nytt lösenord (visas bara nu): <code>{1}</code>
+matomo_setup_reset_failed = Återställningen misslyckades: {0}
+matomo_setup_access_sites = Synliga webbplatser
+matomo_setup_access_sites_all = Alla webbplatser
+matomo_setup_access_sites_save = Spara webbplatser
+matomo_setup_access_sites_saved = Webbplatser för "{0}" har sparats.
+matomo_setup_access_sites_help = Utan urval ser användaren alla webbplatser. Urvalet gäller i själva Matomo (läsåtkomst per webbplats) samt för översikten och widgetarna i REDAXO.
+
+# Översikt (2.7)
+matomo_range_today = I dag
+matomo_range_yesterday = I går
+matomo_range_last7 = Senaste 7 dagarna
+matomo_range_last30 = Senaste 30 dagarna
+matomo_range_month = Den här månaden
+matomo_range_year = Det här året
+matomo_ov_all_domains = Alla domäner
+matomo_ov_range = Period
+matomo_ov_refresh = Uppdatera
+matomo_ov_trend = Trend
+matomo_ov_top_pages = Toppsidor
+matomo_ov_referrers = Hänvisningskällor
+matomo_ov_devices = Enheter
+matomo_ov_countries = Länder
+matomo_ov_visits = Besök
+matomo_ov_unique_visitors = Unika besökare
+matomo_ov_actions = Sidvisningar
+matomo_ov_bounce_rate = Avvisningsfrekvens
+matomo_ov_avg_duration = Genomsn. besökstid
+matomo_ov_actions_per_visit = Åtgärder per besök
+matomo_ov_conversions = Konverterade besök
+matomo_ov_conversion_rate = Konverteringsgrad
+matomo_ov_vs_previous = jämfört med föregående period
+matomo_ov_no_data = Inga data under den valda perioden
+matomo_ov_loading = Laddar …
+matomo_ov_error_prefix = Fel
+matomo_ov_hits = Sidvisningar
+matomo_ov_page = Sida
+matomo_ov_referrer_direct = Direkt
+matomo_ov_domain = Domän
+matomo_ov_open = Öppna
+matomo_ov_updated = Per
+matomo_ov_chart_visits = Besök
+matomo_ov_chart_actions = Sidvisningar
+matomo_ov_hour_suffix = h
+matomo_ov_table_view = Som tabell
+matomo_ov_chart_view = Som diagram
+matomo_setup_access_sites_select_all = Markera alla
+matomo_setup_access_sites_deselect_all = Rensa urval (= alla)
+
+# Min Matomo-åtkomst (2.8)
+matomo_self_title = Min Matomo-åtkomst
+matomo_self_intro = Använd dessa inloggningsuppgifter för den vanliga Matomo-inloggningen, inklusive "Kom ihåg mig". "Öppna Matomo" använder dessutom din personliga token och fungerar bara så länge Matomo för den vidare i sina länkar.
+matomo_self_login = Användarnamn
+matomo_self_sites = Synliga webbplatser
+matomo_self_login_link = Till Matomo-inloggningen
+matomo_self_password = Ange Matomo-lösenord
+matomo_self_password_placeholder = lämna tomt = lösenord genereras
+matomo_self_password_help = Minst 8 tecken. Lämna tomt för att låta ett nytt lösenord genereras.
+matomo_self_password_button = Ändra lösenord
+matomo_self_password_set = Lösenordet för "{0}" har ändrats. Du hittar det nedan under "Min Matomo-åtkomst".
+matomo_self_password_failed = Lösenordet kunde inte anges: {0}
+matomo_self_password_unavailable = Med en extern Matomo kan lösenordet inte anges här. Använd "Glömt lösenord" i Matomo med din e-postadress.
+
+# Matomo-databasåtkomst (2.8.1)
+matomo_db_override_title = Matomo-databas för lösenordsåterställning (valfritt)
+matomo_db_override_help = Normalt läser tillägget inloggningsuppgifterna från Matomos config/config.ini.php. Om den anslutningen misslyckas (t.ex. för att Matomo ansluter på annat sätt eller körs under en annan PHP) kan du ange egna uppgifter här. Lämna tomt om det inte behövs.
+matomo_db_override_host = Värd (valfritt med :port)
+matomo_db_override_user = Användare
+matomo_db_override_password = Lösenord
+matomo_db_override_name = Databas
+matomo_db_override_prefix = Prefix
+matomo_self_url = Matomo
+matomo_self_password_label = Lösenord
+matomo_self_password_show = visa
+matomo_self_password_unknown = Okänt (åtkomst från en äldre version). "Ändra lösenord" anger ett nytt.
+matomo_setup_access_email_missing = Ingen e-postadress sparad i REDAXO – Matomo kräver en per användare
+matomo_setup_access_no_email = Hoppades över eftersom ingen e-postadress är sparad i REDAXO: {0}
+matomo_setup_plugins_disabled = Matomo-pluginet "ProfessionalServices" (reklam för betaltjänster) har inaktiverats.
+matomo_setup_plugins_disabled_state = Pluginet "ProfessionalServices" är inaktiverat.
+matomo_setup_plugins_disable_failed = Pluginet "ProfessionalServices" kunde inte inaktiveras automatiskt ({0}). Inaktivera det i Matomo under Administration → System → Plugins.
+
+# Automatisk inloggning (2.10)
+matomo_autologin_headline = Automatisk inloggning
+matomo_autologin_intro = Med automatisk inloggning loggar "Öppna Matomo" in redaktören via Matomos logme-funktion med egna inloggningsuppgifter och skapar en vanlig Matomo-session – till skillnad från tokenåtkomst består den när man klickar runt. Krav: login_allow_logme = 1 i Matomos config.ini.php. Matomo tillåter logme endast för användare utan superuser-åtkomst.
+matomo_autologin_state_on = Automatisk inloggning är aktiverad i Matomo (login_allow_logme = 1).
+matomo_autologin_state_off = Automatisk inloggning är inte aktiverad i Matomo; "Öppna Matomo" använder tokenåtkomst.
+matomo_autologin_enable = Aktivera automatisk inloggning i Matomo
+matomo_autologin_enabled = Automatisk inloggning aktiverad: login_allow_logme = 1 har angetts i Matomos config.ini.php.
+matomo_autologin_enable_failed = Automatisk inloggning kunde inte aktiveras: {0}. Ange login_allow_logme = 1 under [General] i config.ini.php manuellt.
+matomo_autologin_external_confirm = login_allow_logme = 1 är angivet i Matomo (för en extern Matomo, lägg till det där i config/config.ini.php)
+matomo_autologin_open = Öppna Matomo (logga in automatiskt)
+matomo_autologin_title = Loggar in dig med ditt Matomo-konto
+matomo_setup_access_sync = Synkronisera webbplatsbehörigheter
+matomo_setup_access_synced = Webbplatsbehörigheter synkroniserade för {0} åtkomst(er) med "alla webbplatser".
+matomo_setup_access_sync_help = Matomo har inget "alla framtida webbplatser": användare med "alla" får nya webbplatser automatiskt så snart tillägget skapar dem eller Setup öppnas – eller via knappen.
+matomo_setup_access_user_missing = Matomo-användaren finns inte längre (borttagen i Matomo?)
+matomo_setup_access_recreate = Skapa på nytt
+matomo_setup_access_missing_users = Inte synkroniserad eftersom Matomo-användaren saknas: {0}
+matomo_setup_access_sync_failed = Synkroniseringen misslyckades: {0}
+matomo_setup_access_role = Roll
+matomo_setup_access_role_create = Skapa åtkomst för alla användare med rollen
+matomo_setup_access_role_help = Skapar personliga åtkomster för alla aktiva REDAXO-användare med den här rollen och en giltig e-postadress som ännu inte har någon; de valda webbplatserna gäller för alla (tomt = alla webbplatser).
+matomo_setup_access_role_result = Roll: {0} åtkomst(er) skapade, {1} fanns redan.
+matomo_extra_sites = Ytterligare webbplatser i översikten
+matomo_extra_sites_none = Inga
+matomo_extra_sites_help = Översikten visar de Matomo-webbplatser som matchar den här installationens YRewrite-domäner. Här kan du aktivera fler webbplatser från samma Matomo, t.ex. externt förvaltade. Webbplatsbehörigheter per användare gäller fortfarande.
+matomo_access_exists_link = Matomo har redan kontot "{0}" med samma e-postadress (troligen från en annan REDAXO-installation). Användaren kan koppla det i översikten under "Min Matomo-åtkomst" med sitt Matomo-lösenord.
+matomo_setup_access_exists = Matomo-konto finns – användaren kopplar det själv
+matomo_setup_access_exists_hint = Matomo har redan ett konto med denna inloggning och e-postadress (annan REDAXO-installation?). Användaren kopplar det i översikten under "Min Matomo-åtkomst" med sitt Matomo-lösenord.
+matomo_self_link_intro = Du har ännu ingen Matomo-åtkomst i den här installationen. Om du redan har ett Matomo-konto, t.ex. från en annan REDAXO-installation med samma Matomo, kopplar du det här med ditt Matomo-lösenord. Annars skapar en administratör en åtkomst åt dig i Setup.
+matomo_self_link_button = Koppla konto
+matomo_self_linked = Matomo-kontot "{0}" har kopplats.
+matomo_self_link_failed = Kopplingen misslyckades: {0}
+matomo_setup_access_linkable = Hoppades över eftersom ett Matomo-konto redan finns (användaren kopplar det under "Min Matomo-åtkomst"): {0}
+matomo_ov_referrer_websites = Hänvisande webbplatser
+
+# Rollkonton (2.14)
+matomo_setup_role_headline = Ett Matomo-konto per roll
+matomo_setup_role_intro = Enklaste alternativet: ett gemensamt Matomo-konto skapas för en REDAXO-roll. Alla medlemmar i rollen använder det för "Öppna Matomo", automatisk inloggning och översikten; personliga åtkomster (nedan) har företräde.
+matomo_setup_role_login = Matomo-användarnamn
+matomo_setup_role_email = E-postadress (krävs av Matomo)
+matomo_setup_role_create = Skapa rollkonto
+matomo_setup_role_help = Lämna webbplatser tomt = alla webbplatser. Medlemmarna ser det genererade lösenordet under "Min Matomo-åtkomst".
+matomo_setup_role_created = Rollkonto för "{0}" har skapats (Matomo-användare "{1}").
+matomo_setup_role_failed = Rollkonto: {0}
+matomo_setup_access_via_role = via rollen "{0}"
+matomo_setup_personal_headline = Personliga åtkomster
+matomo_self_role_intro = Du använder det gemensamma Matomo-kontot för din roll. Använd dessa inloggningsuppgifter för den vanliga Matomo-inloggningen; "Öppna Matomo" gör detta med automatisk inloggning.
+matomo_self_role_note = Gemensamt konto för rollen "{0}" – lösenordet hanteras centralt i Setup.
+
+# Tider (2.15)
+matomo_range_week = Den här veckan
+matomo_ov_times = Besök efter tid
+matomo_ov_by_hour = Efter tid på dygnet
+matomo_ov_by_weekday = Efter veckodag
+matomo_ov_unique_unavailable = Matomo beräknar inte unika besökare för egna perioder – välj dag, vecka eller månad
+matomo_ov_page_home = Startsida
+matomo_widget_last7 = Senaste 7 dagarna
+matomo_widget_vs_prev_week = jämfört med föregående vecka
+
+# Utvärdering (KPI:er, innehåll, PDF-rapport)
+matomo_evaluation = Utvärdering
+matomo_range_last90 = Senaste 90 dagarna
+matomo_range_lastmonth = Förra månaden
+matomo_ev_saved = Utvärderingsinställningarna har sparats.
+matomo_ev_save = Spara
+matomo_ev_kpis = KPI:er i översikten
+matomo_ev_kpi = KPI
+matomo_ev_default = Standard
+matomo_ev_kpi_help = Kolumnen "Standard" gäller för alla webbplatser och för "Alla webbplatser". Du kan välja egna KPI:er per webbplats; utan urval gäller standard. "Alla webbplatser" kombinerar KPI:erna för alla valda webbplatser.
+matomo_ev_cards = Avsnitt i översikten
+matomo_ev_labels = Innehåll och etiketter
+matomo_ev_article_label = Etikett för REDAXO-artiklar
+matomo_ev_article_label_placeholder = t.ex. Sida
+matomo_ev_article_label_help = Visningar av vanliga artiklar (identifieras via YRewrite) får den här etiketten. Lämna tomt för att visa dem utan etikett.
+matomo_ev_profiles = URL-profiler (URL-addon)
+matomo_ev_profiles_help = Poster från URL-profiler (t.ex. nyheter, evenemang) får profilens etikett. Utan etikett visas de under "Ingen etikett".
+matomo_ev_profile = Profil
+matomo_ev_profile_page = Tabell / artikel
+matomo_ev_label = Etikett
+matomo_ev_apply_suggestions = Använd förslag
+matomo_ev_rules = Regler för poster
+matomo_ev_rules_help = En regel anger en egen etikett när ett fält i posten innehåller något av värdena (separera flera värden med kommatecken; flervärdesfält identifieras). Exempel: nyheter med kategori 6 → "Evenemangsrapport". Den första matchande regeln gäller.
+matomo_ev_field = Fält
+matomo_ev_values = Värden
+matomo_ev_no_url_addon = Regler och profiler är tillgängliga när URL-addonet är installerat.
+matomo_ev_patterns = URL-mönster
+matomo_ev_patterns_help = För allt annat: "/path/" matchar början av sökvägen, "*text*" matchar var som helst i adressen, "~regex~" är ett reguljärt uttryck. Mönster har företräde framför artikeletiketten.
+matomo_ev_pattern = Mönster
+matomo_ev_pdf = PDF-rapport
+matomo_ev_pdf_intro = I översikten skapar "PDF-rapport" en rapport för vald webbplats och period: KPI:er med jämförelse, trend, innehåll per etikett, hänvisningskällor, enheter, länder och de aktiverade avsnitten.
+matomo_ev_pdf_unavailable = Installera addonet "pdfout" för att skapa PDF-rapporter.
+matomo_ev_report_title = Rapporttitel
+matomo_ev_report_footer = Sidfot
+matomo_ev_report_footer_help = t.ex. organisationens namn. Sidnumret läggs till automatiskt.
+
+matomo_card_content = Innehållsbläddrare
+matomo_card_content_help = allt visat innehåll med etiketter, sökning, sortering och redigeringslänkar
+matomo_card_search = Webbplatssökning
+matomo_card_search_help = vanligaste sökorden (webbplatssökning måste vara aktiverad i Matomo)
+matomo_card_downloads = Nedladdningar
+matomo_card_downloads_help = mest nedladdade filer
+matomo_card_outlinks = Utgående länkar
+matomo_card_outlinks_help = mest klickade externa länkar
+
+matomo_content_all = Alla
+matomo_content_unlabeled = Ingen etikett
+matomo_content_search = Sök titel eller adress …
+matomo_content_sort_hits = efter visningar
+matomo_content_sort_visits = efter besök
+matomo_content_sort_time = efter tid på sidan
+matomo_content_sort_title = efter titel
+matomo_content_open_page = Öppna sida
+matomo_content_edit = Redigera
+matomo_content_urls = {0} adresser
+matomo_content_count = {0} av {1}
+matomo_content_more = Visa fler
+matomo_content_limit_hint = Baserat på de {0} mest visade adresserna per webbplats.
+matomo_content_avg_time = Genomsn. tid
+
+matomo_kpi_visits = Besök
+matomo_kpi_visits_help = antal besök
+matomo_kpi_unique = Unika besökare
+matomo_kpi_unique_help = endast dag, vecka, månad
+matomo_kpi_actions = Åtgärder
+matomo_kpi_actions_help = sidvisningar, nedladdningar, utgående länkar, sökningar
+matomo_kpi_bounce_rate = Avvisningsfrekvens
+matomo_kpi_bounce_rate_help = besök med en enda åtgärd
+matomo_kpi_avg_time = Genomsn. besökstid
+matomo_kpi_avg_time_help = minuter:sekunder
+matomo_kpi_actions_per_visit = Åtgärder per besök
+matomo_kpi_actions_per_visit_help = genomsnitt
+matomo_kpi_converted = Konverteringar
+matomo_kpi_converted_help = besök som nådde ett mål
+matomo_kpi_conversion_rate = Konverteringsgrad
+matomo_kpi_conversion_rate_help = andel besök med ett mål
+matomo_kpi_pageviews = Sidvisningar
+matomo_kpi_pageviews_help = alla visningar
+matomo_kpi_uniq_pageviews = Unika sidvisningar
+matomo_kpi_uniq_pageviews_help = räknas en gång per besök
+matomo_kpi_downloads = Nedladdningar
+matomo_kpi_downloads_help = nedladdade filer
+matomo_kpi_outlinks = Utgående länkar
+matomo_kpi_outlinks_help = klick på externa länkar
+matomo_kpi_searches = Sökningar
+matomo_kpi_searches_help = sökningar på webbplatsen
+matomo_kpi_new_visits = Nya besök
+matomo_kpi_new_visits_help = förstagångsbesökare
+matomo_kpi_returning_rate = Återkommande
+matomo_kpi_returning_rate_help = andel återkommande besök
+matomo_kpi_share_search = Andel sökmotorer
+matomo_kpi_share_search_help = besök från sökmotorer
+matomo_kpi_share_social = Andel sociala medier
+matomo_kpi_share_social_help = besök från sociala nätverk
+matomo_kpi_share_websites = Andel webbplatser
+matomo_kpi_share_websites_help = besök via länkar på andra webbplatser
+matomo_kpi_share_direct = Andel direkt
+matomo_kpi_share_direct_help = bokmärken, inskriven adress
+matomo_kpi_share_campaigns = Andel kampanjer
+matomo_kpi_share_campaigns_help = nyhetsbrev, kampanjlänkar
+
+matomo_report_button = PDF-rapport
+matomo_report_default_title = Webbplatsrapport
+matomo_report_created = Skapad {0}
+matomo_report_page = Sida
+matomo_report_kpis = Nyckeltal
+matomo_report_vs_previous = Förändring jämfört med föregående period av samma längd.
+matomo_report_trend = Besök över tid
+matomo_report_trend_hint = Topp: {0} besök
+matomo_report_content = Innehåll
+matomo_report_label = Etikett
+matomo_report_share = Andel
+matomo_report_top = Topp {0}
+matomo_report_title = Titel
+matomo_report_avg_time = Genomsn. tid
+matomo_report_entry = Ingång
