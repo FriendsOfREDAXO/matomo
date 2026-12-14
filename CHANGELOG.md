@@ -2,7 +2,7 @@
 
 Alle Änderungen am Matomo-AddOn für REDAXO. Die Versionen sind absteigend sortiert.
 
-## Unveröffentlicht
+## 2.17.1 – 2026-12-14
 - **KI-Assistenten an Matomo melden**: Neue Option unter Konfiguration. Abrufe von ChatGPT-User, Claude-User, Perplexity-User & Co. führen kein JavaScript aus und fehlten bisher im Tracking. REDAXO meldet sie jetzt serverseitig an Matomos Bericht „KI-Assistenten“ (Core-Plugin BotTracking) mit URL, HTTP-Status, Antwortgröße und Antwortzeit. Neue Methoden `Tracker::isAiAssistant()` und `Tracker::trackAiAssistantRequest()`
 - **Fix server-seitiges Tracking**: Auf Servern mit `arg_separator.output = &amp;` kam bei Matomo nur der erste Parameter an (`idsite`), alle server-seitigen Seitenaufrufe und Events gingen verloren. Der Trenner ist jetzt fest `&`
 - **Domains-Seite: Hinweis „Datenschutz & Consent“ überarbeitet**: keine Warnung mehr. Ist Consent Manager oder Consent Kit aktiv, zeigt das Feld das Tool und ob Matomo dort registriert ist; sonst empfiehlt es beide Tools. Der veraltete Hinweis, der Tracking-Code müsse manuell in die Templates, entfällt – das AddOn registriert Matomo samt Tracking-Code im Consent-Tool (Seite „Einrichtung“)
