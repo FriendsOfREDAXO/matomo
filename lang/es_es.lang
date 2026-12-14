@@ -1,22 +1,660 @@
-matomo_Matomo = Estadísticas web de Matomo
+matomo_title = Matomo
+matomo_overview = Resumen
+matomo_dashboard = Panel
+matomo_config = Configuración
+matomo_domains = Dominios
 matomo_help = Ayuda
-matomo_url = URL de Matomo con final /
-matomo_id = ID de página
+
+# Mensajes de estado
+matomo_config_saved = ¡Configuración guardada!
+matomo_download_success = ¡Matomo se ha descargado y configurado correctamente!
+matomo_download_failed = Error en la descarga: {0}
+matomo_delete_confirm_message = ¿Seguro que desea eliminar el dominio "{0}" (ID: {1}) de Matomo?
+matomo_delete_confirm_warning = ATENCIÓN: ¡Esta acción no se puede deshacer!
+matomo_delete_confirm_data_loss = Se perderán todas las estadísticas y los datos de este dominio.
+
+# Widget del Info-Center
+matomo_widget_title = Matomo
+matomo_widget_not_configured = Matomo no está configurado
+matomo_widget_configure_help = Configure primero la conexión con Matomo.
+matomo_configure = Configurar
+matomo_widget_no_sites = No hay sitios web
+matomo_widget_add_sites_help = Añadir sitios web para el análisis.
+matomo_add_domain = Añadir dominio
+matomo_sites = Sitios web
+matomo_full_stats = Estadísticas completas
+matomo_manage_domains = Gestionar dominios
+matomo_widget_error = Error de conexión
+matomo_check_settings = Comprobar la configuración
+matomo_site = Sitio web
+matomo_visitors_today = Visitantes hoy
+matomo_fill_all_fields = ¡Rellene todos los campos!
+matomo_domain_added = Dominio '{0}' añadido correctamente (ID de sitio: {1})
+matomo_domain_add_failed = No se ha podido crear el dominio
+matomo_domain_add_error = Error al añadir el dominio: {0}
+matomo_superuser_required = El token de API configurado de Matomo no tiene acceso de superusuario. Para crear o eliminar dominios se requiere un token de una cuenta de superusuario de Matomo.
+matomo_sites_load_error = Error al cargar los dominios: {0}
+matomo_not_configured = Matomo no está configurado por completo. Vaya a <a href="{0}">Configuración</a> y configure Matomo primero.
+
+# Formularios y etiquetas
+matomo_url = URL de Matomo
+matomo_url_help = URL completa de la instalación de Matomo (p. ej. https://your-domain.com/matomo)
+matomo_path = Ruta de Matomo
+matomo_path_help = Ruta relativa a la raíz web (p. ej. "matomo" para /path/to/webroot/matomo/)
+matomo_admin_token = Token de API de administrador
+matomo_admin_token_help = Token de API para funciones de administración (crear y eliminar sitios)
+matomo_api_timeout = Tiempo de espera de la API
+matomo_api_timeout_help = Tiempo de espera de las solicitudes a la API en segundos
+matomo_verify_ssl = Verificar el certificado SSL
+matomo_verify_ssl_help = Activa la verificación del certificado SSL (recomendado). Desactivar solo con certificados autofirmados o instalaciones de prueba locales.
+
+# Configuración del proxy
+matomo_proxy_enabled = Activar el proxy de JavaScript
+matomo_proxy_enabled_help = Carga matomo.js a través de REDAXO para evitar los bloqueadores de anuncios. Recomendado para un seguimiento más preciso.
+matomo_show_top_pages = Mostrar las 5 páginas principales
+matomo_show_top_pages_help = Muestra en el resumen las 5 páginas más visitadas de la semana actual.
+
+# Seguimiento en el servidor
+matomo_server_side_tracking = Seguimiento en el servidor (sin JS, sin cookies)
+matomo_server_side_tracking_enable = Activar el seguimiento en el servidor
+matomo_server_side_tracking_help = REDAXO envía una solicitud directa a la Tracking API de Matomo en cada carga de página del frontend, sin JavaScript y sin cookies. Los bots se filtran automáticamente. Requiere un token de administrador válido para reenviar la IP.
+matomo_server_side_site_id = ID de sitio de Matomo
+matomo_server_side_site_id_help = ID del sitio de Matomo en el que se registran las páginas vistas (se encuentra en Matomo en Administración → Sitios web).
+matomo_ai_assistant_tracking = Notificar a Matomo las solicitudes de asistentes de IA
+matomo_ai_assistant_tracking_help = Los asistentes de IA como ChatGPT, Claude o Perplexity consultan las páginas en directo durante un chat y no ejecutan JavaScript. REDAXO notifica estas solicitudes desde el servidor al informe "Asistentes de IA" de Matomo (plugin principal BotTracking en las versiones actuales de Matomo 5). Los visitantes normales no se ven afectados. Usa el ID de sitio indicado arriba y funciona también sin el seguimiento en el servidor.
+matomo_event_tracking_js = Activar el seguimiento de eventos en el navegador (matomo-events.js)
+matomo_event_tracking_js_help = Incluye un script ligero que detecta automáticamente descargas, enlaces salientes y envíos de formularios y los notifica a Matomo a través del servidor de REDAXO. No requiere el JavaScript de Matomo. En el código PHP también está disponible la clase MatomoTrack para eventos manuales.
+matomo_auto_tracking = Seguimiento automático
+matomo_auto_tracking_help = Insertar automáticamente el código de seguimiento en las plantillas
+matomo_tracking_position = Posición del código de seguimiento
+matomo_tracking_position_help = Posición del código de seguimiento en el HTML
+matomo_anonymize_ip = Anonimizar direcciones IP
+matomo_anonymize_ip_help = Cumple los requisitos del RGPD: elimina los últimos bytes de las direcciones IP
+matomo_cookie_consent = Consentimiento de cookies
+matomo_cookie_consent_help = Activar el seguimiento solo tras el consentimiento de cookies
+matomo_privacy_text = Texto de privacidad
+matomo_privacy_text_help = Texto para los avisos de privacidad (disponible en las plantillas)
+
+# Descarga
+matomo_download_title = Descarga e instalación de Matomo
+matomo_download_description = Descargar Matomo automáticamente y configurarlo en un solo paso.
+matomo_installation_path = Ruta de instalación (relativa a la raíz web)
+matomo_installation_path_placeholder = matomo
+matomo_installation_path_help = La carpeta se crea automáticamente si no existe
+matomo_installation_url = URL de Matomo
+matomo_installation_url_help = URL completa en la que Matomo estará accesible
+matomo_download_button = Descargar y configurar Matomo
+
+# Configuración
+matomo_config_title = Configuración de Matomo
+matomo_installation_section = Instalación de Matomo
+matomo_api_settings_section = Ajustes de la API
+matomo_advanced_options_section = Opciones avanzadas
+matomo_privacy_section = Ajustes de privacidad
+matomo_manual_config_title = Configuración manual
+
+# Estado
+matomo_status_title = Estado de Matomo
+matomo_installation_status = Instalación
+matomo_api_status = Estado de la API
+matomo_error_status = Error
+matomo_path_label = Ruta
+matomo_url_label = URL
+matomo_open_matomo = Abrir Matomo
+matomo_connected = Conectado
+matomo_found = Encontrado
+matomo_not_found = No encontrado
+matomo_not_tested = No comprobado
+matomo_sites_count = {0} sitios
+
+# Dominios
+matomo_domains_title = Dominios
+matomo_add_domain_title = Añadir un dominio nuevo
+matomo_domain_name = Nombre del dominio
+matomo_domain_name_help = Nombre descriptivo de este sitio web
+matomo_domain_url = URL del dominio
+matomo_domain_url_help = URL completa con http:// o https://
+matomo_add_domain_button = Añadir dominio
+matomo_existing_domains_title = Dominios existentes ({0})
+matomo_no_domains = Todavía no hay dominios configurados.
+matomo_domain_id = ID
+matomo_domain_name_col = Nombre
+matomo_domain_url_col = URL
+matomo_domain_created = Creado
+matomo_tracking_code = Código de seguimiento
+matomo_show_tracking_code = Mostrar código
+matomo_copy_tracking_code = Copiar código
+# Página de configuración - Ajustes de la API
+matomo_api_section = Ajustes de la API
+matomo_timeout_10s = 10 segundos
+matomo_timeout_30s = 30 segundos
+matomo_timeout_60s = 60 segundos
+matomo_timeout_120s = 120 segundos
+
+# Página de configuración - Opciones de seguimiento
+matomo_tracking_options = Opciones de seguimiento
+matomo_anonymize_ip_option = Anonimizar las direcciones IP antes de guardarlas
+matomo_cookieless = Seguimiento sin cookies
+matomo_cookieless_option = Activar el seguimiento sin cookies
+matomo_cookieless_help = Usa fingerprinting en lugar de cookies para reconocer a los visitantes
+matomo_respect_dnt = Respetar Do Not Track
+matomo_respect_dnt_option = Respetar la cabecera Do Not Track del navegador
+matomo_respect_dnt_help = Desactiva el seguimiento cuando el navegador envía la cabecera DNT
+matomo_cookie_lifetime = Duración de las cookies
+matomo_cookie_lifetime_help = Tiempo durante el que se guardan las cookies de seguimiento
+matomo_cookie_30min = 30 minutos
+matomo_cookie_1hour = 1 hora
+matomo_cookie_1day = 1 día
+matomo_cookie_1week = 1 semana
+matomo_cookie_1month = 1 mes
+matomo_cookie_1year = 1 año
+
+# Página de dominios
+matomo_domain_name_placeholder = Mi sitio web
+matomo_domain_url_placeholder = https://my-domain.com
+matomo_existing_domains = Dominios existentes ({0})
+matomo_no_domains_yet = Todavía no hay dominios configurados.
+matomo_table_id = ID
+matomo_table_name = Nombre
+matomo_table_url = URL
+matomo_table_created = Creado
+matomo_table_tracking = Código de seguimiento
+matomo_show_code = Mostrar código
+matomo_status_url = URL de Matomo
+matomo_status_api = Estado de la API
+matomo_status_connected = Conectado
+matomo_status_domains = Dominios
+matomo_tracking_code_title = Código de seguimiento
+matomo_tracking_site_id = ID de sitio
+matomo_copy_code = Copiar código
+matomo_close = Cerrar
+matomo_curl_not_available = cURL no está disponible en este servidor. El AddOn usa una alternativa eficiente (stream socket client) para las solicitudes de seguimiento.
+matomo_tracking_code_not_found = No se ha podido cargar el código de seguimiento.
+matomo_tracking_code_label = Código de seguimiento para su sitio web
+matomo_tracking_note = Nota
+matomo_tracking_privacy_note = Emitir el código solo tras el consentimiento, lo más sencillo es mediante Consent Manager o Consent Kit (página “Configuración inicial”).
+
+# Privacidad y consentimiento (página de dominios)
+matomo_consent_title = Privacidad y consentimiento
+matomo_consent_recommendation = Para un seguimiento conforme a la protección de datos recomendamos una herramienta de consentimiento:
+matomo_consent_manager_desc = gestiona los consentimientos, probado y muy extendido
+matomo_consent_kit_desc = gestión de consentimiento ligera con variantes por dominio
+matomo_consent_auto_info = En cuanto uno de ellos está instalado, el AddOn de Matomo crea allí el servicio, incluidos el código de seguimiento y los datos de las cookies (página “Configuración inicial”, paso Herramienta de consentimiento).
+matomo_consent_active_info = Matomo se integra a través de la herramienta de consentimiento. Registro e ID de sitio en la página “Configuración inicial”, paso Herramienta de consentimiento.
+matomo_consent_ready_info = Matomo puede integrarse a través de la herramienta de consentimiento. Registro e ID de sitio en la página “Configuración inicial”, paso Herramienta de consentimiento.
+matomo_consent_setup_link = Ir a la configuración inicial
+
+
+# Página de configuración - Ajustes del panel
+matomo_dashboard_section = Ajustes del panel
+matomo_dashboard_site = Dominio predeterminado del panel
+matomo_dashboard_site_help = Seleccionar el dominio para el panel principal
+matomo_dashboard_all_sites = Todos los sitios web (resumen)
+
+# Página de resumen
+matomo_overview_title = Resumen de estadísticas
+matomo_overview_summary = Estadísticas totales de todos los dominios
+matomo_overview_today = Hoy
+matomo_overview_week = Esta semana
+matomo_overview_by_domain = Estadísticas por dominio
+matomo_overview_load_error = Error al cargar las estadísticas: {0}
+matomo_visits = Visitas
+matomo_actions = Páginas vistas
+matomo_users = Usuarios
+matomo_visits_short = V
+matomo_users_short = U
+matomo_actions_short = A
+matomo_goto_dashboard = Abrir el panel
+matomo_daily_stats = Estadísticas diarias
+matomo_weekly_stats = Estadísticas semanales
+matomo_open_dashboard = Abrir el panel
+matomo_week_view = Vista semanal
+matomo_last_update = Última actualización
+
+# Página del panel
+matomo_dashboard_load_error = Error al cargar el panel: {0}
+matomo_dashboard_all_info = Modo de todos los sitios
+matomo_dashboard_all_description = Para ver todos los dominios, usar la página de resumen o configurar un dominio concreto para el panel.
+matomo_goto_overview = Ir al resumen de estadísticas
+matomo_dashboard_configure = Configurar el panel
+
+# Ayuda
+matomo_help_first_steps = Primeros pasos
+
+# JavaScript
+matomo_copied = Copiado
+matomo_close_tracking_code = Cerrar
+matomo_current_site_id = ID de sitio
+
+# Ayuda
+matomo_help_first_steps_title = Primeros pasos
+matomo_help_api_token_title = Encontrar el token de API
+matomo_help_api_token_path = En Matomo, en:<br><code>Administration → Platform → API → User Authentication</code>
+matomo_help_after_download_title = Después de la descarga
+
+# Opciones
+matomo_position_head = En la sección &lt;head&gt;
+matomo_position_body_start = Al principio de &lt;body&gt;
+matomo_position_body_end = Al final de &lt;body&gt;
+
+# Botones
+matomo_save = Guardar
+matomo_cancel = Cancelar
+matomo_yes = Sí
+matomo_no = No
+
+# Compatibilidad con versiones anteriores
+matomo_Matomo = Estadísticas web de Matomo
+matomo_id = ID de sitio
 matomo_token = Token de API
 matomo_user = Nombre de usuario
 matomo_password = Contraseña
-matomo_dashboard = Tablero de Matomo
-matomo_settings = Configuraciones de Matomo
-matomo_link = Llamar a matomo
+matomo_link = Abrir Matomo
 matomo_settings_info = El complemento Matomo aún no se ha configurado.
-matomo_notfound = Matomo no fue encontrado
+matomo_notfound = No se ha encontrado Matomo
 matomo_trackingcode_headline = Código de seguimiento
 matomo_trackingcode = Para configuraciones más específicas, genere el código en el propio Matomo.
 matomo_track_setup = Opciones de seguimiento
-matomo_track_mergeSubdomains = Subdominios de registro
-matomo_track_groupPageTitlesByDomain = Agrupación por dominio
-matomo_track_DonotTrack = Reconocimiento DoNotTrack
-matomo_track_disableCookies = Deshabilitar cookies
+matomo_track_mergeSubdomains = Agrupar subdominios
+matomo_track_groupPageTitlesByDomain = Agrupar títulos de página por dominio
+matomo_track_DonotTrack = Respetar el ajuste DoNotTrack del cliente
+matomo_track_disableCookies = Desactivar cookies
 matomo_track_mergeAliasUrls = Ocultar clics en dominios de alias
-matomo_title = Estadísticas de Matomo
-matomo_superuser_required = El token API configurado de Matomo no tiene acceso de superusuario. Para crear o eliminar dominios se requiere un token de una cuenta superusuario de Matomo.
+
+# Integración con YRewrite
+matomo_yrewrite_import_title = Importar dominios de YRewrite
+matomo_yrewrite_import_description = Seleccionar los dominios de YRewrite que se van a importar en Matomo. Los dominios existentes se omiten.
+matomo_yrewrite_import_button = Importar los dominios seleccionados
+matomo_yrewrite_not_available = El AddOn YRewrite no está disponible.
+matomo_yrewrite_domains_available = disponible
+matomo_yrewrite_already_exists = ya existe
+matomo_conversions = Conversiones
+matomo_goals = Objetivos
+matomo_avg_duration = Duración media
+matomo_bounce_rate = Tasa de rebote
+matomo_actions_per_visit = Acciones/visita
+matomo_conversion_rate = Tasa de conversión
+matomo_max_actions = Máx. acciones/visita
+matomo_highest_engagement = Mayor interacción
+
+
+# Mensajes de importación y eliminación de dominios
+matomo_domain_import_success = {0} dominio(s) importado(s) correctamente
+matomo_domain_import_skipped = {0} dominio(s) omitido(s) (ya existe)
+matomo_domain_import_error = Error al importar {0}
+matomo_domain_import_error_details = Error al importar {0}: {1}
+matomo_domain_import_general_error = Error de importación: {0}
+matomo_domain_delete_success = El dominio "{0}" (ID: {1}) se ha eliminado correctamente de Matomo.
+matomo_domain_delete_error = Error al eliminar el dominio "{0}".
+matomo_domain_delete_error_details = Error al eliminar el dominio: {0}
+matomo_domain_delete_invalid_id = ID de dominio no válido.
+matomo_domain_delete_button = Eliminar
+matomo_domain_actions = Acciones
+
+# Confirmaciones de JavaScript
+matomo_delete_confirm_title = Eliminar dominio
+
+# Página de resumen - nuevas claves i18n
+matomo_domain = Dominio
+matomo_today = Hoy
+matomo_this_week = Esta semana
+matomo_avg_actions_per_visit = Media de acciones/visita
+matomo_active_domains_today = Dominios activos hoy
+matomo_trend_7_days = Tendencia (7 días)
+matomo_monitored_domains = Dominios supervisados
+matomo_top_5_pages_this_week = Las 5 páginas principales de esta semana
+matomo_most_visited_pages = páginas más visitadas
+matomo_no_data_available = No hay datos disponibles
+matomo_no_page_views_recorded = Esta semana todavía no se han registrado páginas vistas
+matomo_rank = Posición
+matomo_page = Página
+matomo_avg_time = Tiempo medio
+matomo_domain_statistics = Estadísticas de dominios
+matomo_filtered_permissions = filtrado según sus permisos
+matomo_no_domains_available = No hay dominios disponibles
+matomo_no_domains_configured = Todavía no se han configurado dominios en Matomo
+matomo_no_domain_permissions = No tiene permiso para las estadísticas de dominios o no se le ha asignado ningún dominio
+matomo_actions_today = Acciones hoy
+matomo_actions_this_week = Acciones esta semana
+matomo_open = Abrir
+matomo_analytics_overview = Resumen de análisis
+matomo_problem = Problema
+matomo_solution = Solución
+
+# Ajustes del socket
+matomo_socket_timeout = Tiempo de espera del socket
+matomo_socket_timeout_help = Tiempo máximo para establecer la conexión durante el seguimiento (en segundos). Valor predeterminado: 1
+
+# Configuración inicial (2.5)
+matomo_settings = Configuración inicial
+matomo_config_intro = La conexión, el token, la herramienta de consentimiento y los accesos personales se gestionan en <a href="{0}">Configuración inicial</a>. Esta página contiene las opciones de seguimiento y privacidad.
+matomo_setup_step_install = Disponer de Matomo
+matomo_setup_step_connection = Conectar con Matomo
+matomo_setup_step_sites = Sitios web
+matomo_setup_step_consent = Herramienta de consentimiento
+matomo_setup_step_access = Acceso personal
+matomo_setup_install_intro = Matomo se descarga en una carpeta dentro de la raíz web. Después, abrir Matomo y completar su asistente de instalación (base de datos, superusuario, primer sitio web).
+matomo_setup_external_hint = ¿Ya tiene una instalación de Matomo (incluso en otro servidor)? Omita este paso e introduzca su URL en el paso 2.
+matomo_setup_installed_local = Matomo se encuentra en <code>{0}</code>.
+matomo_setup_installed_external = Instalación externa de Matomo en <code>{0}</code>.
+matomo_setup_wizard_pending = Matomo está descargado pero aún no configurado (no existe config/config.ini.php).
+matomo_setup_open_wizard = Abrir el asistente de instalación
+matomo_setup_invalid_path = Ruta no válida.
+matomo_setup_invalid_url = Introduzca una URL de Matomo válida.
+matomo_setup_test = Probar
+matomo_setup_path_help = Solo para instalaciones locales: carpeta relativa a la raíz web. Dejar vacío para un Matomo externo.
+matomo_setup_token_headline = Token de API
+matomo_setup_token_intro = El AddOn necesita un único token de un superusuario de Matomo. Lo más sencillo es generarlo aquí con el usuario y la contraseña; la contraseña no se guarda.
+matomo_setup_token_auto = Generar el token automáticamente
+matomo_setup_login = Nombre de usuario de Matomo
+matomo_setup_password = Contraseña de Matomo
+matomo_setup_password_help = Se envía una sola vez a Matomo para crear el token.
+matomo_setup_token_manual = O introducir un token existente
+matomo_setup_token = Token (token_auth)
+matomo_setup_token_keep = El token está guardado; dejar vacío para conservarlo
+matomo_setup_token_manual_help = En Matomo, en Administración → Personal → Seguridad → Tokens de autenticación.
+matomo_setup_token_created = Token para "{0}" creado y guardado.
+matomo_setup_token_failed = No se ha podido crear el token: {0}
+matomo_setup_save_connection = Guardar la conexión
+matomo_setup_needs_connection = Configure primero la conexión en el paso 2.
+matomo_setup_needs_superuser = El token guardado no tiene acceso de superusuario. Para este paso, use el token de un superusuario de Matomo.
+matomo_setup_needs_sites = Cree primero al menos un sitio web en Matomo (paso 3).
+matomo_setup_sites_count = {0} sitio(s) web en Matomo.
+matomo_setup_manage_sites = Gestionar sitios web / importar dominios de YRewrite
+matomo_setup_websites = Sitios web
+matomo_setup_superuser = Token de superusuario
+matomo_setup_superuser_no = No
+matomo_setup_external = externo
+matomo_setup_consent_none = No hay ninguna herramienta de consentimiento instalada (compatibles: consent_kit, consent_manager). El código de seguimiento se puede copiar en "Dominios".
+matomo_setup_consent_intro = Crea Matomo como servicio con código de seguimiento y datos de las cookies en la herramienta de consentimiento. El sitio web seleccionado define el ID de sitio predeterminado.
+matomo_setup_consent_registered_label = registrado
+matomo_setup_consent_missing_label = no registrado
+matomo_setup_consent_register = Registrar
+matomo_setup_consent_update = Actualizar
+matomo_setup_consent_registered = Matomo se ha registrado en {0}.
+matomo_setup_consent_failed = Error en el registro: {0}
+matomo_setup_consent_help = Multidominio: consent_kit recibe una variante por cada dominio con un sitio web de Matomo correspondiente, cada una con su propio ID de sitio. consent_manager solo conoce servicios comunes a todos los dominios, por lo que el código de seguimiento guardado elige el ID de sitio en tiempo de ejecución según el nombre de host; el sitio web seleccionado sirve de alternativa. Los textos ya editados se conservan.
+matomo_setup_access_intro = Cada usuario de REDAXO recibe una cuenta propia de Matomo con acceso de lectura a todos o a determinados sitios web, una contraseña y un token personal. "Abrir Matomo" inicia la sesión con ella: con el inicio de sesión automático (abajo) como sesión normal de Matomo y, si no, mediante token.
+matomo_setup_access_redaxo_user = Usuario de REDAXO
+matomo_setup_access_matomo_user = Acceso a Matomo
+matomo_setup_access_create = Crear acceso
+matomo_setup_access_create_all = Crear para todos ({0})
+matomo_setup_access_remove = Eliminar
+matomo_setup_access_remove_confirm = ¿Eliminar realmente el usuario de Matomo "{0}" y su token?
+matomo_setup_access_created = Acceso para "{0}" creado (usuario de Matomo "{1}").
+matomo_setup_access_removed = Acceso eliminado.
+matomo_setup_access_failed = No se ha podido crear el acceso: {0}
+matomo_setup_access_help = Matomo solo permite el acceso a la interfaz mediante token con permisos de lectura. Para administrar Matomo, iniciar sesión de forma normal. Los tokens se guardan en la configuración de REDAXO.
+matomo_setup_access_hint = Crear el acceso personal en Configuración inicial
+matomo_setup_help_1 = Descargar Matomo o introducir la URL de una instalación existente
+matomo_setup_help_2 = Completar el asistente de Matomo (base de datos, superusuario, primer sitio web)
+matomo_setup_help_3 = Guardar la conexión y generar el token a partir del usuario y la contraseña
+matomo_setup_help_4 = Comprobar los sitios web o importar dominios de YRewrite, registrar Matomo en la herramienta de consentimiento
+matomo_setup_help_5 = Crear accesos personales para los editores
+matomo_setup_help_config = Opciones de seguimiento y privacidad: <a href="{0}">Configuración</a>
+matomo_site_name_repaired = Sitio {0}: el nombre "{1}" era un esquema de título de YRewrite y se ha corregido a "{2}".
+
+# Restablecimiento del administrador y permisos de sitios (2.6)
+matomo_setup_reset_headline = Restablecer la contraseña y el token del administrador
+matomo_setup_reset_intro = ¿Ha perdido la contraseña del superusuario de Matomo? La API de Matomo no permite cambiar la contraseña sin la contraseña actual. En instalaciones locales, el AddOn restablece la contraseña directamente en la base de datos de Matomo, revoca todos los tokens de ese usuario y crea un token nuevo.
+matomo_setup_reset_unavailable = Solo es posible en instalaciones locales con un config/config.ini.php legible. Con un Matomo externo, usar allí "Olvidé mi contraseña" y después volver a generar el token aquí.
+matomo_setup_reset_login = Superusuario de Matomo
+matomo_setup_reset_password = Nueva contraseña (vacío = generada)
+matomo_setup_reset_button = Restablecer contraseña y token
+matomo_setup_reset_confirm = ¿Restablecer realmente la contraseña del superusuario de Matomo? Todos los tokens existentes de este usuario dejarán de ser válidos.
+matomo_setup_reset_done = Contraseña de "{0}" restablecida y nuevo token guardado. Nueva contraseña (solo se muestra ahora): <code>{1}</code>
+matomo_setup_reset_failed = Error al restablecer: {0}
+matomo_setup_access_sites = Sitios web visibles
+matomo_setup_access_sites_all = Todos los sitios web
+matomo_setup_access_sites_save = Guardar sitios web
+matomo_setup_access_sites_saved = Sitios web de "{0}" guardados.
+matomo_setup_access_sites_help = Sin selección, el usuario ve todos los sitios web. La selección se aplica en el propio Matomo (acceso de lectura por sitio web) y en el resumen y los widgets de REDAXO.
+
+# Resumen (2.7)
+matomo_range_today = Hoy
+matomo_range_yesterday = Ayer
+matomo_range_last7 = Últimos 7 días
+matomo_range_last30 = Últimos 30 días
+matomo_range_month = Este mes
+matomo_range_year = Este año
+matomo_ov_all_domains = Todos los dominios
+matomo_ov_range = Periodo
+matomo_ov_refresh = Actualizar
+matomo_ov_trend = Tendencia
+matomo_ov_top_pages = Páginas principales
+matomo_ov_referrers = Referencias
+matomo_ov_devices = Dispositivos
+matomo_ov_countries = Países
+matomo_ov_visits = Visitas
+matomo_ov_unique_visitors = Visitantes únicos
+matomo_ov_actions = Páginas vistas
+matomo_ov_bounce_rate = Tasa de rebote
+matomo_ov_avg_duration = Duración media de la visita
+matomo_ov_actions_per_visit = Acciones por visita
+matomo_ov_conversions = Visitas convertidas
+matomo_ov_conversion_rate = Tasa de conversión
+matomo_ov_vs_previous = frente al periodo anterior
+matomo_ov_no_data = No hay datos en el periodo seleccionado
+matomo_ov_loading = Cargando …
+matomo_ov_error_prefix = Error
+matomo_ov_hits = Páginas vistas
+matomo_ov_page = Página
+matomo_ov_referrer_direct = Directo
+matomo_ov_domain = Dominio
+matomo_ov_open = Abrir
+matomo_ov_updated = Actualizado
+matomo_ov_chart_visits = Visitas
+matomo_ov_chart_actions = Páginas vistas
+matomo_ov_hour_suffix = h
+matomo_ov_table_view = Como tabla
+matomo_ov_chart_view = Como gráfico
+matomo_setup_access_sites_select_all = Seleccionar todo
+matomo_setup_access_sites_deselect_all = Quitar la selección (= todos)
+
+# Mi acceso a Matomo (2.8)
+matomo_self_title = Mi acceso a Matomo
+matomo_self_intro = Usar estos datos de acceso para el inicio de sesión normal de Matomo, incluido "Recordarme". "Abrir Matomo" usa además su token personal y solo se mantiene mientras Matomo lo conserve en sus enlaces.
+matomo_self_login = Nombre de usuario
+matomo_self_sites = Sitios web visibles
+matomo_self_login_link = Ir al inicio de sesión de Matomo
+matomo_self_password = Establecer la contraseña de Matomo
+matomo_self_password_placeholder = dejar vacío = se genera una contraseña
+matomo_self_password_help = Al menos 8 caracteres. Dejar vacío para generar una contraseña nueva.
+matomo_self_password_button = Cambiar contraseña
+matomo_self_password_set = Contraseña de "{0}" cambiada. Se encuentra más abajo, en "Mi acceso a Matomo".
+matomo_self_password_failed = No se ha podido establecer la contraseña: {0}
+matomo_self_password_unavailable = Con un Matomo externo, la contraseña no se puede establecer aquí. Usar "Olvidé mi contraseña" en Matomo con su dirección de correo electrónico.
+
+# Acceso a la base de datos de Matomo (2.8.1)
+matomo_db_override_title = Base de datos de Matomo para restablecer la contraseña (opcional)
+matomo_db_override_help = Normalmente, el AddOn lee los datos de acceso del config/config.ini.php de Matomo. Si esa conexión falla (p. ej. porque Matomo se conecta de otra forma o se ejecuta con otro PHP), aquí se pueden introducir datos de acceso propios. Dejar vacío si no es necesario.
+matomo_db_override_host = Host (opcionalmente con :puerto)
+matomo_db_override_user = Usuario
+matomo_db_override_password = Contraseña
+matomo_db_override_name = Base de datos
+matomo_db_override_prefix = Prefijo
+matomo_self_url = Matomo
+matomo_self_password_label = Contraseña
+matomo_self_password_show = mostrar
+matomo_self_password_unknown = Desconocida (acceso de una versión anterior). "Cambiar contraseña" establece una nueva.
+matomo_setup_access_email_missing = No hay ninguna dirección de correo electrónico guardada en REDAXO; Matomo requiere una por usuario
+matomo_setup_access_no_email = Omitido porque no hay ninguna dirección de correo electrónico guardada en REDAXO: {0}
+matomo_setup_plugins_disabled = Se ha desactivado el plugin de Matomo "ProfessionalServices" (publicidad de servicios de pago).
+matomo_setup_plugins_disabled_state = El plugin "ProfessionalServices" está desactivado.
+matomo_setup_plugins_disable_failed = No se ha podido desactivar automáticamente el plugin "ProfessionalServices" ({0}). Desactivarlo en Matomo en Administración → Sistema → Plugins.
+
+# Inicio de sesión automático (2.10)
+matomo_autologin_headline = Inicio de sesión automático
+matomo_autologin_intro = Con el inicio de sesión automático, "Abrir Matomo" inicia la sesión del editor con sus propios datos de acceso mediante la función logme de Matomo y crea una sesión normal de Matomo; a diferencia del acceso por token, se mantiene al navegar. Requisito: login_allow_logme = 1 en el config.ini.php de Matomo. Matomo solo permite logme para usuarios sin acceso de superusuario.
+matomo_autologin_state_on = El inicio de sesión automático está activado en Matomo (login_allow_logme = 1).
+matomo_autologin_state_off = El inicio de sesión automático no está activado en Matomo; "Abrir Matomo" usa el acceso por token.
+matomo_autologin_enable = Activar el inicio de sesión automático en Matomo
+matomo_autologin_enabled = Inicio de sesión automático activado: login_allow_logme = 1 establecido en el config.ini.php de Matomo.
+matomo_autologin_enable_failed = No se ha podido activar el inicio de sesión automático: {0}. Establecer manualmente login_allow_logme = 1 en [General] del config.ini.php.
+matomo_autologin_external_confirm = login_allow_logme = 1 está establecido en Matomo (con un Matomo externo, añadirlo allí en config/config.ini.php)
+matomo_autologin_open = Abrir Matomo (iniciar sesión automáticamente)
+matomo_autologin_title = Inicia la sesión con su cuenta de Matomo
+matomo_setup_access_sync = Sincronizar los permisos de sitios web
+matomo_setup_access_synced = Permisos de sitios web sincronizados para {0} acceso(s) con "todos los sitios web".
+matomo_setup_access_sync_help = Matomo no tiene la opción "todos los sitios web futuros": los usuarios con "todos" reciben los sitios web nuevos automáticamente en cuanto el AddOn los crea o se abre la configuración inicial, o bien mediante el botón.
+matomo_setup_access_user_missing = El usuario de Matomo ya no existe (¿eliminado en Matomo?)
+matomo_setup_access_recreate = Volver a crear
+matomo_setup_access_missing_users = No sincronizado porque falta el usuario de Matomo: {0}
+matomo_setup_access_sync_failed = Error en la sincronización: {0}
+matomo_setup_access_role = Rol
+matomo_setup_access_role_create = Crear acceso para todos los usuarios del rol
+matomo_setup_access_role_help = Crea accesos personales para todos los usuarios activos de REDAXO con este rol y una dirección de correo electrónico válida que aún no tengan uno; los sitios web seleccionados se aplican a todos (vacío = todos los sitios web).
+matomo_setup_access_role_result = Rol: {0} acceso(s) creado(s), {1} ya existían.
+matomo_extra_sites = Sitios web adicionales en el resumen
+matomo_extra_sites_none = Ninguno
+matomo_extra_sites_help = El resumen muestra los sitios web de Matomo que corresponden a los dominios de YRewrite de esta instalación. Aquí se pueden activar sitios web adicionales del mismo Matomo, p. ej. los gestionados externamente. Los permisos de sitios web por usuario siguen aplicándose.
+matomo_access_exists_link = Matomo ya tiene la cuenta "{0}" con la misma dirección de correo electrónico (probablemente de otra instalación de REDAXO). El usuario puede vincularla en el resumen, en "Mi acceso a Matomo", con su contraseña de Matomo.
+matomo_setup_access_exists = La cuenta de Matomo existe; el usuario la vincula por sí mismo
+matomo_setup_access_exists_hint = Matomo ya tiene una cuenta con este usuario y dirección de correo electrónico (¿otra instalación de REDAXO?). El usuario la vincula en el resumen, en "Mi acceso a Matomo", con su contraseña de Matomo.
+matomo_self_link_intro = Todavía no tiene acceso a Matomo en esta instalación. Si ya tiene una cuenta de Matomo, p. ej. de otra instalación de REDAXO en el mismo Matomo, vincúlela aquí con su contraseña de Matomo. Si no, un administrador le creará un acceso en la configuración inicial.
+matomo_self_link_button = Vincular cuenta
+matomo_self_linked = Cuenta de Matomo "{0}" vinculada.
+matomo_self_link_failed = Error al vincular: {0}
+matomo_setup_access_linkable = Omitido porque ya existe una cuenta de Matomo (el usuario la vincula en "Mi acceso a Matomo"): {0}
+matomo_ov_referrer_websites = Sitios web de referencia
+
+# Cuentas por rol (2.14)
+matomo_setup_role_headline = Una cuenta de Matomo por rol
+matomo_setup_role_intro = La opción más sencilla: se crea una cuenta de Matomo compartida para un rol de REDAXO. Todos los miembros del rol la usan para "Abrir Matomo", el inicio de sesión automático y el resumen; los accesos personales (abajo) tienen prioridad.
+matomo_setup_role_login = Nombre de usuario de Matomo
+matomo_setup_role_email = Dirección de correo electrónico (requerida por Matomo)
+matomo_setup_role_create = Crear cuenta de rol
+matomo_setup_role_help = Sitios web vacíos = todos los sitios web. Los miembros ven la contraseña generada en "Mi acceso a Matomo".
+matomo_setup_role_created = Cuenta de rol para "{0}" creada (usuario de Matomo "{1}").
+matomo_setup_role_failed = Cuenta de rol: {0}
+matomo_setup_access_via_role = mediante el rol "{0}"
+matomo_setup_personal_headline = Accesos personales
+matomo_self_role_intro = Usa la cuenta de Matomo compartida de su rol. Usar estos datos de acceso para el inicio de sesión normal de Matomo; "Abrir Matomo" lo hace con el inicio de sesión automático.
+matomo_self_role_note = Cuenta compartida del rol "{0}"; la contraseña se gestiona de forma centralizada en la configuración inicial.
+
+# Horarios (2.15)
+matomo_range_week = Esta semana
+matomo_ov_times = Visitas por horario
+matomo_ov_by_hour = Por hora del día
+matomo_ov_by_weekday = Por día de la semana
+matomo_ov_unique_unavailable = Matomo no calcula visitantes únicos para periodos personalizados; elegir día, semana o mes
+matomo_ov_page_home = Página de inicio
+matomo_widget_last7 = Últimos 7 días
+matomo_widget_vs_prev_week = frente a la semana anterior
+
+# Evaluación (KPI, contenido, informe PDF)
+matomo_evaluation = Evaluación
+matomo_range_last90 = Últimos 90 días
+matomo_range_lastmonth = Mes pasado
+matomo_ev_saved = Ajustes de evaluación guardados.
+matomo_ev_save = Guardar
+matomo_ev_kpis = KPI del resumen
+matomo_ev_kpi = KPI
+matomo_ev_default = Predeterminado
+matomo_ev_kpi_help = La columna "Predeterminado" se aplica a todos los sitios web y a "Todos los sitios web". Se pueden elegir KPI propios por sitio web; sin selección se aplica el predeterminado. "Todos los sitios web" combina los KPI de todos los sitios web seleccionados.
+matomo_ev_cards = Secciones del resumen
+matomo_ev_labels = Contenido y etiquetas
+matomo_ev_article_label = Etiqueta para artículos de REDAXO
+matomo_ev_article_label_placeholder = p. ej. Página
+matomo_ev_article_label_help = Las visualizaciones de artículos normales (detectados mediante YRewrite) reciben esta etiqueta. Dejar vacío para mostrarlas sin etiqueta.
+matomo_ev_profiles = Perfiles de URL (AddOn URL)
+matomo_ev_profiles_help = Los registros de perfiles de URL (p. ej. noticias, eventos) reciben la etiqueta de su perfil. Sin etiqueta aparecen en "Sin etiqueta".
+matomo_ev_profile = Perfil
+matomo_ev_profile_page = Tabla / artículo
+matomo_ev_label = Etiqueta
+matomo_ev_apply_suggestions = Aplicar sugerencias
+matomo_ev_rules = Reglas de registros
+matomo_ev_rules_help = Una regla asigna una etiqueta propia cuando un campo del registro contiene uno de los valores (separar varios valores con comas; los campos multivalor se detectan). Ejemplo: noticias con la categoría 6 → "Crónica de evento". Gana la primera regla que coincide.
+matomo_ev_field = Campo
+matomo_ev_values = Valores
+matomo_ev_no_url_addon = Las reglas y los perfiles están disponibles si el AddOn URL está instalado.
+matomo_ev_patterns = Patrones de URL
+matomo_ev_patterns_help = Para todo lo demás: "/ruta/" coincide con el inicio de la ruta, "*texto*" coincide en cualquier parte de la dirección, "~regex~" es una expresión regular. Los patrones tienen prioridad sobre la etiqueta de artículo.
+matomo_ev_pattern = Patrón
+matomo_ev_pdf = Informe PDF
+matomo_ev_pdf_intro = En el resumen, "Informe PDF" crea un informe para el sitio web y el periodo seleccionados: KPI con comparación, tendencia, contenido por etiqueta, referencias, dispositivos, países y las secciones activadas.
+matomo_ev_pdf_unavailable = Instalar el AddOn "pdfout" para crear informes PDF.
+matomo_ev_report_title = Título del informe
+matomo_ev_report_footer = Pie de página
+matomo_ev_report_footer_help = p. ej. el nombre de la organización. El número de página se añade automáticamente.
+
+matomo_card_content = Explorador de contenido
+matomo_card_content_help = todo el contenido visto con etiquetas, búsqueda, ordenación y enlaces de edición
+matomo_card_search = Búsqueda en el sitio
+matomo_card_search_help = términos de búsqueda principales (la búsqueda en el sitio debe estar activada en Matomo)
+matomo_card_downloads = Descargas
+matomo_card_downloads_help = archivos más descargados
+matomo_card_outlinks = Enlaces salientes
+matomo_card_outlinks_help = enlaces externos más pulsados
+
+matomo_content_all = Todo
+matomo_content_unlabeled = Sin etiqueta
+matomo_content_search = Buscar título o dirección …
+matomo_content_sort_hits = por visualizaciones
+matomo_content_sort_visits = por visitas
+matomo_content_sort_time = por tiempo en la página
+matomo_content_sort_title = por título
+matomo_content_open_page = Abrir página
+matomo_content_edit = Editar
+matomo_content_urls = {0} direcciones
+matomo_content_count = {0} de {1}
+matomo_content_more = Mostrar más
+matomo_content_limit_hint = Basado en las {0} direcciones más vistas por sitio web.
+matomo_content_avg_time = Tiempo medio
+
+matomo_kpi_visits = Visitas
+matomo_kpi_visits_help = número de visitas
+matomo_kpi_unique = Visitantes únicos
+matomo_kpi_unique_help = solo día, semana, mes
+matomo_kpi_actions = Acciones
+matomo_kpi_actions_help = páginas vistas, descargas, enlaces salientes, búsquedas
+matomo_kpi_bounce_rate = Tasa de rebote
+matomo_kpi_bounce_rate_help = visitas con una sola acción
+matomo_kpi_avg_time = Duración media de la visita
+matomo_kpi_avg_time_help = minutos:segundos
+matomo_kpi_actions_per_visit = Acciones por visita
+matomo_kpi_actions_per_visit_help = promedio
+matomo_kpi_converted = Conversiones
+matomo_kpi_converted_help = visitas que alcanzaron un objetivo
+matomo_kpi_conversion_rate = Tasa de conversión
+matomo_kpi_conversion_rate_help = porcentaje de visitas con un objetivo
+matomo_kpi_pageviews = Páginas vistas
+matomo_kpi_pageviews_help = todas las visualizaciones
+matomo_kpi_uniq_pageviews = Páginas vistas únicas
+matomo_kpi_uniq_pageviews_help = contadas una vez por visita
+matomo_kpi_downloads = Descargas
+matomo_kpi_downloads_help = archivos descargados
+matomo_kpi_outlinks = Enlaces salientes
+matomo_kpi_outlinks_help = clics en enlaces externos
+matomo_kpi_searches = Búsquedas
+matomo_kpi_searches_help = búsquedas en el sitio web
+matomo_kpi_new_visits = Visitas nuevas
+matomo_kpi_new_visits_help = visitantes por primera vez
+matomo_kpi_returning_rate = Recurrentes
+matomo_kpi_returning_rate_help = porcentaje de visitas recurrentes
+matomo_kpi_share_search = Porcentaje de buscadores
+matomo_kpi_share_search_help = visitas desde buscadores
+matomo_kpi_share_social = Porcentaje de redes sociales
+matomo_kpi_share_social_help = visitas desde redes sociales
+matomo_kpi_share_websites = Porcentaje de sitios web
+matomo_kpi_share_websites_help = visitas mediante enlaces en otros sitios web
+matomo_kpi_share_direct = Porcentaje directo
+matomo_kpi_share_direct_help = marcadores, dirección escrita
+matomo_kpi_share_campaigns = Porcentaje de campañas
+matomo_kpi_share_campaigns_help = boletines, enlaces de campaña
+
+matomo_report_button = Informe PDF
+matomo_report_default_title = Informe del sitio web
+matomo_report_created = Creado el {0}
+matomo_report_page = Página
+matomo_report_kpis = Indicadores clave
+matomo_report_vs_previous = Variación respecto al periodo anterior de igual duración.
+matomo_report_trend = Evolución de las visitas
+matomo_report_trend_hint = Máximo: {0} visitas
+matomo_report_content = Contenido
+matomo_report_label = Etiqueta
+matomo_report_share = Porcentaje
+matomo_report_top = Top {0}
+matomo_report_title = Título
+matomo_report_avg_time = Tiempo medio
+matomo_report_entry = Entrada

@@ -1,5 +1,6 @@
 matomo_title = Matomo
 matomo_overview = Übersicht
+matomo_dashboard = Dashboard
 
 matomo_config = Konfiguration
 matomo_domains = Domains
@@ -50,7 +51,7 @@ matomo_auto_tracking_help = Tracking Code automatisch in Templates einbinden
 matomo_tracking_position = Tracking Code Position
 matomo_tracking_position_help = Position des Tracking Codes im HTML
 matomo_anonymize_ip = IP-Adressen anonymisieren
-matomo_anonymize_ip_help = IP-Adressen vor der Speicherung anonymisieren (DSGVO-konform)
+matomo_anonymize_ip_help = Entspricht den DSGVO-Anforderungen - die letzten Bytes der IP werden entfernt
 matomo_cookie_consent = Cookie Consent
 matomo_cookie_consent_help = Tracking nur nach Cookie-Zustimmung aktivieren
 matomo_privacy_text = Datenschutz-Text
@@ -71,11 +72,11 @@ matomo_config_title = Matomo Konfiguration
 matomo_installation_section = Matomo Installation
 matomo_api_settings_section = API Einstellungen
 matomo_advanced_options_section = Erweiterte Optionen
-matomo_privacy_section = Datenschutz
+matomo_privacy_section = Datenschutz Einstellungen
 matomo_manual_config_title = Manuelle Konfiguration
 
 # Status
-matomo_status_title = Status
+matomo_status_title = Matomo Status
 matomo_installation_status = Installation
 matomo_api_status = API Status
 matomo_error_status = Fehler
@@ -107,8 +108,6 @@ matomo_show_tracking_code = Code anzeigen
 matomo_copy_tracking_code = Code kopieren
 # Config page - API Settings
 matomo_api_section = API Einstellungen
-matomo_api_timeout = API Timeout
-matomo_api_timeout_help = Timeout für API-Requests in Sekunden
 matomo_timeout_10s = 10 Sekunden
 matomo_timeout_30s = 30 Sekunden
 matomo_timeout_60s = 60 Sekunden
@@ -116,13 +115,10 @@ matomo_timeout_120s = 120 Sekunden
 
 # Config page - Tracking Options
 matomo_tracking_options = Tracking Optionen
-matomo_anonymize_ip = IP-Adressen anonymisieren
 matomo_anonymize_ip_option = IP-Adressen vor der Speicherung anonymisieren
-matomo_anonymize_ip_help = Entspricht den DSGVO-Anforderungen - die letzten Bytes der IP werden entfernt
 matomo_cookieless = Cookie-freies Tracking
 matomo_cookieless_option = Tracking ohne Cookies aktivieren
 matomo_cookieless_help = Verwendet Fingerprinting statt Cookies für die Besuchererkennung
-matomo_privacy_section = Datenschutz Einstellungen
 matomo_respect_dnt = Do Not Track respektieren
 matomo_respect_dnt_option = Do Not Track Browser-Header beachten
 matomo_respect_dnt_help = Deaktiviert Tracking wenn der Browser DNT sendet
@@ -136,12 +132,8 @@ matomo_cookie_1month = 1 Monat
 matomo_cookie_1year = 1 Jahr
 
 # Domains page
-matomo_add_domain_title = Neue Domain hinzufügen
 matomo_domain_name_placeholder = Meine Website
-matomo_domain_url = Domain URL
 matomo_domain_url_placeholder = https://meine-domain.de
-matomo_domain_url_help = Vollständige URL mit http:// oder https://
-matomo_add_domain_button = Domain hinzufügen
 matomo_existing_domains = Vorhandene Domains ({0})
 matomo_no_domains_yet = Noch keine Domains konfiguriert.
 matomo_table_id = ID
@@ -150,9 +142,7 @@ matomo_table_url = URL
 matomo_table_created = Erstellt
 matomo_table_tracking = Tracking Code
 matomo_show_code = Code anzeigen
-matomo_status_title = Matomo Status
 matomo_status_url = Matomo URL
-matomo_open_matomo = Matomo öffnen
 matomo_status_api = API Status
 matomo_status_connected = Verbunden
 matomo_status_domains = Domains
@@ -175,11 +165,13 @@ matomo_consent_auto_info = Ist eines davon installiert, legt das Matomo-AddOn de
 matomo_consent_active_info = Matomo wird über das Consent-Tool eingebunden. Registrierung und Site-ID auf der Seite „Einrichtung“, Schritt Consent-Tool.
 matomo_consent_ready_info = Matomo lässt sich über das Consent-Tool einbinden. Registrierung und Site-ID auf der Seite „Einrichtung“, Schritt Consent-Tool.
 matomo_consent_setup_link = Zur Einrichtung
-
+matomo_dashboard_section = Dashboard-Einstellungen
+matomo_dashboard_site = Standard-Domain für das Dashboard
+matomo_dashboard_site_help = Domain für das Haupt-Dashboard auswählen
+matomo_dashboard_all_sites = Alle Websites (Übersicht)
 
 
 # Overview page
-matomo_overview = Übersicht
 matomo_overview_title = Statistik Übersicht
 matomo_overview_summary = Gesamt-Statistiken aller Domains
 matomo_overview_today = Heute
@@ -191,13 +183,17 @@ matomo_actions = Seitenaufrufe
 matomo_users = Benutzer
 matomo_visits_short = Besuche 
 matomo_users_short = Nutzer
+matomo_actions_short = A
 
 matomo_week_view = Wochenansicht
 matomo_last_update = Letzte Aktualisierung
+matomo_dashboard_load_error = Fehler beim Laden des Dashboards: {0}
+matomo_dashboard_all_info = Modus „Alle Websites“
+matomo_dashboard_all_description = Für einen Überblick über alle Domains die Übersicht nutzen oder für das Dashboard eine bestimmte Domain einstellen.
 
 # Dashboard page
 matomo_goto_overview = Zur Statistik Übersicht
-
+matomo_dashboard_configure = Dashboard einrichten
 
 
 # Help section
@@ -215,10 +211,6 @@ matomo_help_api_token_path = In Matomo unter:<br><code>Administration → Platfo
 matomo_help_after_download_title = Nach dem Download
 
 # Optionen
-matomo_timeout_10s = 10 Sekunden
-matomo_timeout_30s = 30 Sekunden
-matomo_timeout_60s = 60 Sekunden
-matomo_timeout_120s = 120 Sekunden
 matomo_position_head = Im &lt;head&gt; Bereich
 matomo_position_body_start = Am Anfang von &lt;body&gt;
 matomo_position_body_end = Am Ende von &lt;body&gt;
@@ -226,7 +218,6 @@ matomo_position_body_end = Am Ende von &lt;body&gt;
 # Buttons
 matomo_save = Speichern
 matomo_cancel = Abbrechen
-matomo_close = Schließen
 matomo_yes = Ja
 matomo_no = Nein
 
@@ -253,6 +244,7 @@ matomo_goto_dashboard = Dashboard öffnen
 matomo_add_domain = Domain hinzufügen
 matomo_daily_stats = Tagesstats
 matomo_weekly_stats = Wochenstats
+matomo_open_dashboard = Dashboard öffnen
 
 # YRewrite Integration
 matomo_yrewrite_import_title = YRewrite Domains importieren
@@ -288,7 +280,6 @@ matomo_widget_configure_help = Bitte konfigurieren Sie erst die Matomo-Verbindun
 matomo_configure = Konfigurieren
 matomo_widget_no_sites = Keine Websites
 matomo_widget_add_sites_help = Fügen Sie Websites für die Analyse hinzu.
-matomo_add_domain = Domain hinzufügen
 matomo_sites = Websites
 matomo_full_stats = Vollständige Statistiken
 matomo_manage_domains = Domains verwalten
@@ -299,7 +290,6 @@ matomo_visitors_today = Besucher heute
 
 # Overview page - neue i18n Schlüssel
 matomo_domain = Domain
-matomo_domains = Domains
 matomo_today = Heute
 matomo_this_week = Diese Woche
 matomo_avg_actions_per_visit = Ø Aktionen/Besuch
