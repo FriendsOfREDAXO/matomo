@@ -387,17 +387,20 @@ try {
             </div>
             <div class="panel-body">
                 <?php if ([] !== $consent_tools): ?>
+                    <?php $consent_registered = false; ?>
                     <ul class="list-unstyled">
                         <?php foreach ($consent_tools as $tool): ?>
+                            <?php $registered = ConsentRegistration::isRegistered($tool); ?>
+                            <?php $consent_registered = $consent_registered || $registered; ?>
                             <li style="margin-bottom:6px">
                                 <a href="<?= rex_url::backendPage($tool) ?>"><strong><?= rex_escape($consent_names[$tool] ?? $tool) ?></strong></a>
-                                <?= ConsentRegistration::isRegistered($tool)
-                                    ? '<span class="label label-success">' . $addon->i18n('matomo_consent_registered') . '</span>'
-                                    : '<span class="label label-default">' . $addon->i18n('matomo_consent_not_registered') . '</span>' ?>
+                                <?= $registered
+                                    ? '<span class="label label-success">' . $addon->i18n('matomo_setup_consent_registered_label') . '</span>'
+                                    : '<span class="label label-default">' . $addon->i18n('matomo_setup_consent_missing_label') . '</span>' ?>
                             </li>
                         <?php endforeach; ?>
                     </ul>
-                    <p><?= $addon->i18n('matomo_consent_active_info') ?></p>
+                    <p><?= $addon->i18n($consent_registered ? 'matomo_consent_active_info' : 'matomo_consent_ready_info') ?></p>
                 <?php else: ?>
                     <p><?= $addon->i18n('matomo_consent_recommendation') ?></p>
                     <ul>

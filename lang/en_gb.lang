@@ -179,7 +179,7 @@ matomo_tracking_code_title = Tracking Code
 matomo_tracking_site_id = Site ID
 matomo_copy_code = Copy code
 matomo_close = Close
-matomo_tracking_code_not_found = Tracking code not found
+matomo_tracking_code_not_found = Tracking code could not be loaded.
 matomo_tracking_code_label = Tracking code for your website
 matomo_tracking_note = Note
 matomo_tracking_privacy_note = Only output the code after consent, most easily via Consent Manager or Consent Kit (page “Setup”).
@@ -191,15 +191,9 @@ matomo_consent_manager_desc = manages consents, proven and widely used
 matomo_consent_kit_desc = lightweight consent management with variants per domain
 matomo_consent_auto_info = Once one of them is installed, the Matomo AddOn creates the service there, including tracking code and cookie details (page “Setup”, step consent tool).
 matomo_consent_active_info = Matomo is embedded via the consent tool. Registration and site ID on the “Setup” page, step consent tool.
-matomo_consent_registered = Matomo registered
-matomo_consent_not_registered = Matomo not registered yet
+matomo_consent_ready_info = Matomo can be embedded via the consent tool. Registration and site ID on the “Setup” page, step consent tool.
 matomo_consent_setup_link = Go to setup
 
-# Tracking Code
-matomo_tracking_code_title = Tracking Code
-matomo_tracking_site_id = Site ID
-matomo_tracking_code_label = Code for Template
-matomo_tracking_code_not_found = Tracking code could not be loaded.
 
 # Config page - Dashboard Settings
 matomo_dashboard_section = Dashboard Settings
