@@ -4,7 +4,7 @@ Alle Änderungen am Matomo-AddOn für REDAXO. Die Versionen sind absteigend sort
 
 ## Unveröffentlicht
 - Sprachdateien aufgeräumt: alle doppelten Schlüssel in de und en entfernt (18 in de, 23 in en). Wo sich die Texte unterschieden, bleibt der bisher angezeigte (REDAXO nimmt den letzten Eintrag) – in der Oberfläche ändert sich nichts
-- Englisch: fehlende Übersetzung für „Socket Timeout“ in der Konfiguration ergänzt
+- de und en auf demselben Stand: beide Dateien haben jetzt dieselben 577 Schlüssel. Ergänzt: „Socket Timeout“ und der cURL-Hinweis auf Englisch, die Dashboard-Texte auf Deutsch
 
 ## 2.17.1 – 2026-12-14
 - **KI-Assistenten an Matomo melden**: Neue Option unter Konfiguration. Abrufe von ChatGPT-User, Claude-User, Perplexity-User & Co. führen kein JavaScript aus und fehlten bisher im Tracking. REDAXO meldet sie jetzt serverseitig an Matomos Bericht „KI-Assistenten“ (Core-Plugin BotTracking) mit URL, HTTP-Status, Antwortgröße und Antwortzeit. Neue Methoden `Tracker::isAiAssistant()` und `Tracker::trackAiAssistantRequest()`

@@ -1,5 +1,6 @@
 matomo_title = Matomo
 matomo_overview = Übersicht
+matomo_dashboard = Dashboard
 
 matomo_config = Konfiguration
 matomo_domains = Domains
@@ -164,6 +165,10 @@ matomo_consent_auto_info = Ist eines davon installiert, legt das Matomo-AddOn de
 matomo_consent_active_info = Matomo wird über das Consent-Tool eingebunden. Registrierung und Site-ID auf der Seite „Einrichtung“, Schritt Consent-Tool.
 matomo_consent_ready_info = Matomo lässt sich über das Consent-Tool einbinden. Registrierung und Site-ID auf der Seite „Einrichtung“, Schritt Consent-Tool.
 matomo_consent_setup_link = Zur Einrichtung
+matomo_dashboard_section = Dashboard-Einstellungen
+matomo_dashboard_site = Standard-Domain für das Dashboard
+matomo_dashboard_site_help = Domain für das Haupt-Dashboard auswählen
+matomo_dashboard_all_sites = Alle Websites (Übersicht)
 
 
 # Overview page
@@ -178,12 +183,17 @@ matomo_actions = Seitenaufrufe
 matomo_users = Benutzer
 matomo_visits_short = Besuche 
 matomo_users_short = Nutzer
+matomo_actions_short = A
 
 matomo_week_view = Wochenansicht
 matomo_last_update = Letzte Aktualisierung
+matomo_dashboard_load_error = Fehler beim Laden des Dashboards: {0}
+matomo_dashboard_all_info = Modus „Alle Websites“
+matomo_dashboard_all_description = Für einen Überblick über alle Domains die Übersicht nutzen oder für das Dashboard eine bestimmte Domain einstellen.
 
 # Dashboard page
 matomo_goto_overview = Zur Statistik Übersicht
+matomo_dashboard_configure = Dashboard einrichten
 
 
 # Help section
@@ -234,6 +244,7 @@ matomo_goto_dashboard = Dashboard öffnen
 matomo_add_domain = Domain hinzufügen
 matomo_daily_stats = Tagesstats
 matomo_weekly_stats = Wochenstats
+matomo_open_dashboard = Dashboard öffnen
 
 # YRewrite Integration
 matomo_yrewrite_import_title = YRewrite Domains importieren

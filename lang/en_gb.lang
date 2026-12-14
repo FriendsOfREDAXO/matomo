@@ -168,6 +168,7 @@ matomo_tracking_code_title = Tracking Code
 matomo_tracking_site_id = Site ID
 matomo_copy_code = Copy code
 matomo_close = Close
+matomo_curl_not_available = cURL is not available on this server. The AddOn uses an efficient fallback (stream socket client) for tracking requests.
 matomo_tracking_code_not_found = Tracking code could not be loaded.
 matomo_tracking_code_label = Tracking code for your website
 matomo_tracking_note = Note
