@@ -2,6 +2,10 @@
 
 Alle Änderungen am Matomo-AddOn für REDAXO. Die Versionen sind absteigend sortiert.
 
+## 2.18.0 – 2026-12-24
+- **Info Center 3**: Das Widget wird im Info Center ab 3.0 isoliert dargestellt (Shadow DOM), lädt erst beim Öffnen des Info Centers und nutzt eigene Dateien statt Inline-Stil und -Script (`assets/matomo-info-center.css`, `assets/matomo-info-center.js`). Neue, kompaktere Darstellung: Domain, Besuche, Vergleich zur Vorwoche und Sparkline je Website
+- Mit info_center 3 steht das Widget auch auf der Website zur Verfügung (für angemeldete Redakteure mit dem Recht `matomo[overview]`). Mit info_center 2.x bleibt alles wie bisher
+
 ## 2.17.2 – 2026-12-14
 - Sprachdateien aufgeräumt: alle doppelten Schlüssel in de und en entfernt. Wo sich die Texte unterschieden, bleibt der bisher angezeigte (REDAXO nimmt den letzten Eintrag) – in der Oberfläche ändert sich nichts
 - Alle Sprachdateien auf demselben Stand: de, en, es und sv haben dieselben 583 Schlüssel. Ergänzt: „Socket Timeout“ und der cURL-Hinweis auf Englisch, die Dashboard-Texte auf Deutsch

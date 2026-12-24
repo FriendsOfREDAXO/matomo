@@ -539,6 +539,8 @@ matomo_ov_by_hour = Efter tid på dygnet
 matomo_ov_by_weekday = Efter veckodag
 matomo_ov_unique_unavailable = Matomo beräknar inte unika besökare för egna perioder – välj dag, vecka eller månad
 matomo_ov_page_home = Startsida
+matomo_widget_description = Domänstatistik för de senaste 7 dagarna
+matomo_widget_updated = Uppdaterad
 matomo_widget_last7 = Senaste 7 dagarna
 matomo_widget_vs_prev_week = jämfört med föregående vecka
 
