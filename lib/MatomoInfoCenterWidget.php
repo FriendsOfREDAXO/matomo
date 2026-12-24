@@ -20,15 +20,57 @@ class MatomoInfoCenterWidget extends AbstractWidget
 {
     protected bool $supportsLazyLoading = false;
 
+    /** info_center ab 3.0: im Shadow DOM, Stil und Script als Dateien (ältere Versionen ignorieren das) */
+    protected bool $isolated = true;
+    protected string $icon = 'chart';
+    protected string $description = '';
+
     public function __construct()
     {
         parent::__construct();
         $this->title = rex_i18n::msg('matomo_widget_title');
         $this->priority = 3;
+        if (self::isInfoCenter3()) {
+            $this->description = rex_i18n::msg('matomo_widget_description');
+            // Matomo erst abfragen, wenn das Info Center geöffnet wird
+            $this->supportsLazyLoading = true;
+        }
+    }
+
+    private static function isInfoCenter3(): bool
+    {
+        return class_exists(\KLXM\InfoCenter\Ui::class);
+    }
+
+    /**
+     * @return list<string>
+     */
+    public function getStylesheets(): array
+    {
+        return self::isInfoCenter3() ? [self::asset('matomo-info-center.css')] : [];
+    }
+
+    /**
+     * @return list<string>
+     */
+    public function getScripts(): array
+    {
+        return self::isInfoCenter3() ? [self::asset('matomo-info-center.js')] : [];
+    }
+
+    private static function asset(string $file): string
+    {
+        $mtime = @filemtime(\rex_path::addonAssets('matomo', $file));
+
+        return \rex_url::addonAssets('matomo', $file) . ($mtime ? '?buster=' . $mtime : '');
     }
 
     public function render(): string
     {
+        if (self::isInfoCenter3()) {
+            return $this->renderV3();
+        }
+
         $matomoUrl = (string) rex_config::get('matomo', 'matomo_url', '');
         $adminToken = (string) rex_config::get('matomo', 'admin_token', '');
         if ('' === $matomoUrl || '' === $adminToken) {
@@ -71,6 +113,61 @@ class MatomoInfoCenterWidget extends AbstractWidget
             . '</div>' . self::assets();
 
         return $this->wrapContent($content);
+    }
+
+    /**
+     * Darstellung für info_center ab 3.0 – nur dessen Bausteine, Verhalten in assets/matomo-info-center.js.
+     */
+    private function renderV3(): string
+    {
+        $ic = \KLXM\InfoCenter\InfoCenter::class;
+        $ui = \KLXM\InfoCenter\Ui::class;
+        $settings = static fn (string $page, string $label): string => $ui::button($label, $ic::backendUrl(['page' => $page]), 'settings', 'default');
+
+        $matomoUrl = (string) rex_config::get('matomo', 'matomo_url', '');
+        $adminToken = (string) rex_config::get('matomo', 'admin_token', '');
+        if ('' === $matomoUrl || '' === $adminToken) {
+            return $this->wrapContent($ui::notice(rex_i18n::rawMsg('matomo_widget_not_configured') . ' ' . rex_i18n::rawMsg('matomo_widget_configure_help'), 'info', $settings('matomo/settings', rex_i18n::rawMsg('matomo_configure'))));
+        }
+
+        try {
+            $sites = MatomoStatsApi::allowedSites(new MatomoApi($matomoUrl, $adminToken));
+        } catch (Exception $e) {
+            return $this->wrapContent($ui::notice(rex_i18n::rawMsg('matomo_widget_error') . ': ' . $e->getMessage(), 'danger', $settings('matomo/settings', rex_i18n::rawMsg('matomo_check_settings'))));
+        }
+        if ([] === $sites) {
+            return $this->wrapContent($ui::notice(rex_i18n::rawMsg('matomo_widget_no_sites') . ' ' . rex_i18n::rawMsg('matomo_widget_add_sites_help'), 'warning', $settings('matomo/domains', rex_i18n::rawMsg('matomo_add_domain'))));
+        }
+
+        $rows = '';
+        foreach ($sites as $site) {
+            $id = (int) $site['idsite'];
+            $host = (string) parse_url((string) ($site['main_url'] ?? ''), PHP_URL_HOST);
+            $label = rex_i18n::rawMsg('matomo_ov_open') . ': ' . ('' !== $host ? $host : (string) $site['name']);
+            $open = AutoLogin::form($id, '', 'ic-iconbtn', '');
+            $open = '' !== $open
+                ? str_replace('<i class="fa "></i> ', \KLXM\InfoCenter\Icon::get('external'), $open)
+                : $ui::iconLink('external', $label, UserAccess::openUrl($id), true);
+            $rows .= '<li class="mic-site" data-site="' . $id . '">'
+                . '<span class="mic-site__host" title="' . rex_escape('' !== $host ? $host : (string) $site['name']) . '">' . rex_escape('' !== $host ? $host : (string) $site['name']) . '</span>'
+                . '<span class="mic-site__spark"><span class="mic-skeleton"></span></span>'
+                . '<strong class="mic-site__num" data-visits>–</strong><small class="mic-site__delta" data-delta></small>'
+                . '<span class="mic-site__open">' . $open . '</span></li>';
+        }
+
+        $config = [
+            'endpoint' => $ic::backendUrl(['rex-api-call' => 'matomo_stats']),
+            'locale' => str_replace('_', '-', rex_i18n::getLocale()),
+            'i18n' => ['vs' => rex_i18n::rawMsg('matomo_widget_vs_prev_week'), 'error' => rex_i18n::rawMsg('matomo_widget_error'), 'updated' => rex_i18n::rawMsg('matomo_widget_updated')],
+        ];
+
+        return $this->wrapContent(
+            '<div class="mic" data-mic="' . rex_escape((string) json_encode($config, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)) . '">'
+            . '<div class="mic-head"><span>' . rex_escape(rex_i18n::rawMsg('matomo_widget_last7')) . '</span><span>' . rex_escape(rex_i18n::rawMsg('matomo_ov_visits')) . '</span></div>'
+            . '<ul class="mic-sites">' . $rows . '</ul>'
+            . '<div class="ic-actions">' . $ui::button(rex_i18n::rawMsg('matomo_full_stats'), $ic::backendUrl(['page' => 'matomo/overview']), 'chart', 'ghost') . '<span class="mic-updated" data-updated></span></div>'
+            . '</div>'
+        );
     }
 
     private function notice(string $type, string $title, string $text, string $page, string $button): string

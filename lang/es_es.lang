@@ -539,6 +539,8 @@ matomo_ov_by_hour = Por hora del día
 matomo_ov_by_weekday = Por día de la semana
 matomo_ov_unique_unavailable = Matomo no calcula visitantes únicos para periodos personalizados; elegir día, semana o mes
 matomo_ov_page_home = Página de inicio
+matomo_widget_description = Estadísticas de los dominios de los últimos 7 días
+matomo_widget_updated = Actualizado
 matomo_widget_last7 = Últimos 7 días
 matomo_widget_vs_prev_week = frente a la semana anterior
 

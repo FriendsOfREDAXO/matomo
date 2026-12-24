@@ -106,23 +106,19 @@ if (!rex::isBackend()
 // Browser-Event-Tracking-Script wird bewusst NICHT automatisch injiziert.
 // Einbindung erfolgt manuell durch den Integrator (Template/Consent-Manager).
 
+// Info-Center-Widget (AddOn info_center): ab info_center 3.0 auch im Frontend für eingeloggte Redakteure
+if (rex_addon::get('info_center')->isAvailable() && (rex::isBackend() || class_exists(\KLXM\InfoCenter\Ui::class))) {
+    rex_extension::register('PACKAGES_INCLUDED', static function () {
+        $user = method_exists(\KLXM\InfoCenter\InfoCenter::class, 'user') ? \KLXM\InfoCenter\InfoCenter::user() : rex::getUser();
+        if (null !== $user && $user->hasPerm('matomo[overview]')) {
+            $widget = new MatomoInfoCenterWidget();
+            $widget->setPriority(3); // Nach Article Widget, vor Upkeep Widget
+            \KLXM\InfoCenter\InfoCenter::getInstance()->registerWidget($widget);
+        }
+    });
+}
+
 if (rex::isBackend()) {
-    // Info-Center Widget registrieren (falls Info-Center AddOn vorhanden ist)
-    if (rex_addon::get('info_center')->isAvailable()) {
-        rex_extension::register('PACKAGES_INCLUDED', function () {
-            // Nur registrieren wenn User Berechtigung für Matomo Overview hat
-            $user = rex::getUser();
-            if (null !== $user && $user->hasPerm('matomo[overview]')) {
-                $infoCenter = \KLXM\InfoCenter\InfoCenter::getInstance();
-                
-                // Matomo Widget registrieren
-                $widget = new MatomoInfoCenterWidget();
-                $widget->setPriority(3); // Nach Article Widget, vor Upkeep Widget
-                $infoCenter->registerWidget($widget);
-            }
-        });
-    }
-    
     // Dashboard Widget registrieren (falls Dashboard AddOn vorhanden ist)
     if (rex_addon::get('dashboard')->isAvailable()) {
         rex_extension::register('PACKAGES_INCLUDED', function () {
